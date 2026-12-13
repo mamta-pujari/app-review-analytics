@@ -1,0 +1,21 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter autosave files
+.ipynb_checkpoints/
+
+# Full raw data and the database are NOT committed (too big, and re-creatable with collect.py).
+# Only the small sample in data/sample/ and the clean exports in data/processed/ are committed.
+data/raw/*
+!data/raw/.gitkeep
+*.db
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/

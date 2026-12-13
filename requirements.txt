@@ -1,0 +1,15 @@
+# Data collection from the Google Play Store
+google-play-scraper>=1.2.7
+
+# Data cleaning and analysis
+pandas>=2.2
+
+# Reading and writing Excel files (the hand-labelling file)
+openpyxl>=3.1
+
+# Charts in the notebooks
+matplotlib>=3.8
+seaborn>=0.13
+
+# To run the .ipynb notebooks
+jupyter
