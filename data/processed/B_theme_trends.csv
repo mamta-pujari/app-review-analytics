@@ -1,0 +1,397 @@
+app,review_month,theme,reviews,negative_reviews,pct_of_negative
+Blinkit,2025-12,app_performance,54,4172,1.3
+Blinkit,2026-01,app_performance,68,4367,1.6
+Blinkit,2026-02,app_performance,61,4740,1.3
+Blinkit,2026-03,app_performance,110,6400,1.7
+Blinkit,2026-04,app_performance,101,5477,1.8
+Blinkit,2026-05,app_performance,148,7134,2.1
+Blinkit,2026-06,app_performance,99,6236,1.6
+Blinkit,2026-07,app_performance,91,6183,1.5
+Blinkit,2026-08,app_performance,112,6507,1.7
+Blinkit,2026-09,app_performance,117,6039,1.9
+Blinkit,2026-10,app_performance,78,5411,1.4
+Blinkit,2025-12,availability_search,272,4172,6.5
+Blinkit,2026-01,availability_search,270,4367,6.2
+Blinkit,2026-02,availability_search,288,4740,6.1
+Blinkit,2026-03,availability_search,410,6400,6.4
+Blinkit,2026-04,availability_search,327,5477,6.0
+Blinkit,2026-05,availability_search,497,7134,7.0
+Blinkit,2026-06,availability_search,386,6236,6.2
+Blinkit,2026-07,availability_search,371,6183,6.0
+Blinkit,2026-08,availability_search,352,6507,5.4
+Blinkit,2026-09,availability_search,316,6039,5.2
+Blinkit,2026-10,availability_search,254,5411,4.7
+Blinkit,2025-12,customer_support,521,4172,12.5
+Blinkit,2026-01,customer_support,520,4367,11.9
+Blinkit,2026-02,customer_support,565,4740,11.9
+Blinkit,2026-03,customer_support,778,6400,12.2
+Blinkit,2026-04,customer_support,748,5477,13.7
+Blinkit,2026-05,customer_support,960,7134,13.5
+Blinkit,2026-06,customer_support,922,6236,14.8
+Blinkit,2026-07,customer_support,975,6183,15.8
+Blinkit,2026-08,customer_support,1077,6507,16.6
+Blinkit,2026-09,customer_support,954,6039,15.8
+Blinkit,2026-10,customer_support,917,5411,16.9
+Blinkit,2025-12,delivery_partner,432,4172,10.4
+Blinkit,2026-01,delivery_partner,402,4367,9.2
+Blinkit,2026-02,delivery_partner,459,4740,9.7
+Blinkit,2026-03,delivery_partner,568,6400,8.9
+Blinkit,2026-04,delivery_partner,518,5477,9.5
+Blinkit,2026-05,delivery_partner,620,7134,8.7
+Blinkit,2026-06,delivery_partner,611,6236,9.8
+Blinkit,2026-07,delivery_partner,588,6183,9.5
+Blinkit,2026-08,delivery_partner,604,6507,9.3
+Blinkit,2026-09,delivery_partner,568,6039,9.4
+Blinkit,2026-10,delivery_partner,456,5411,8.4
+Blinkit,2025-12,item_quality,301,4172,7.2
+Blinkit,2026-01,item_quality,315,4367,7.2
+Blinkit,2026-02,item_quality,364,4740,7.7
+Blinkit,2026-03,item_quality,439,6400,6.9
+Blinkit,2026-04,item_quality,438,5477,8.0
+Blinkit,2026-05,item_quality,600,7134,8.4
+Blinkit,2026-06,item_quality,592,6236,9.5
+Blinkit,2026-07,item_quality,520,6183,8.4
+Blinkit,2026-08,item_quality,534,6507,8.2
+Blinkit,2026-09,item_quality,502,6039,8.3
+Blinkit,2026-10,item_quality,492,5411,9.1
+Blinkit,2025-12,late_delivery,517,4172,12.4
+Blinkit,2026-01,late_delivery,515,4367,11.8
+Blinkit,2026-02,late_delivery,615,4740,13.0
+Blinkit,2026-03,late_delivery,818,6400,12.8
+Blinkit,2026-04,late_delivery,859,5477,15.7
+Blinkit,2026-05,late_delivery,1000,7134,14.0
+Blinkit,2026-06,late_delivery,756,6236,12.1
+Blinkit,2026-07,late_delivery,699,6183,11.3
+Blinkit,2026-08,late_delivery,744,6507,11.4
+Blinkit,2026-09,late_delivery,722,6039,12.0
+Blinkit,2026-10,late_delivery,589,5411,10.9
+Blinkit,2025-12,login_otp,57,4172,1.4
+Blinkit,2026-01,login_otp,52,4367,1.2
+Blinkit,2026-02,login_otp,66,4740,1.4
+Blinkit,2026-03,login_otp,97,6400,1.5
+Blinkit,2026-04,login_otp,58,5477,1.1
+Blinkit,2026-05,login_otp,80,7134,1.1
+Blinkit,2026-06,login_otp,85,6236,1.4
+Blinkit,2026-07,login_otp,74,6183,1.2
+Blinkit,2026-08,login_otp,81,6507,1.2
+Blinkit,2026-09,login_otp,86,6039,1.4
+Blinkit,2026-10,login_otp,78,5411,1.4
+Blinkit,2025-12,order_cancellation,269,4172,6.4
+Blinkit,2026-01,order_cancellation,227,4367,5.2
+Blinkit,2026-02,order_cancellation,252,4740,5.3
+Blinkit,2026-03,order_cancellation,302,6400,4.7
+Blinkit,2026-04,order_cancellation,271,5477,4.9
+Blinkit,2026-05,order_cancellation,338,7134,4.7
+Blinkit,2026-06,order_cancellation,331,6236,5.3
+Blinkit,2026-07,order_cancellation,348,6183,5.6
+Blinkit,2026-08,order_cancellation,331,6507,5.1
+Blinkit,2026-09,order_cancellation,281,6039,4.7
+Blinkit,2026-10,order_cancellation,253,5411,4.7
+Blinkit,2025-12,payment_failure,238,4172,5.7
+Blinkit,2026-01,payment_failure,252,4367,5.8
+Blinkit,2026-02,payment_failure,299,4740,6.3
+Blinkit,2026-03,payment_failure,529,6400,8.3
+Blinkit,2026-04,payment_failure,368,5477,6.7
+Blinkit,2026-05,payment_failure,528,7134,7.4
+Blinkit,2026-06,payment_failure,401,6236,6.4
+Blinkit,2026-07,payment_failure,412,6183,6.7
+Blinkit,2026-08,payment_failure,386,6507,5.9
+Blinkit,2026-09,payment_failure,359,6039,5.9
+Blinkit,2026-10,payment_failure,299,5411,5.5
+Blinkit,2025-12,pricing_fees,681,4172,16.3
+Blinkit,2026-01,pricing_fees,785,4367,18.0
+Blinkit,2026-02,pricing_fees,903,4740,19.1
+Blinkit,2026-03,pricing_fees,1227,6400,19.2
+Blinkit,2026-04,pricing_fees,958,5477,17.5
+Blinkit,2026-05,pricing_fees,1309,7134,18.3
+Blinkit,2026-06,pricing_fees,1052,6236,16.9
+Blinkit,2026-07,pricing_fees,1006,6183,16.3
+Blinkit,2026-08,pricing_fees,1109,6507,17.0
+Blinkit,2026-09,pricing_fees,951,6039,15.7
+Blinkit,2026-10,pricing_fees,911,5411,16.8
+Blinkit,2025-12,refund,510,4172,12.2
+Blinkit,2026-01,refund,465,4367,10.6
+Blinkit,2026-02,refund,481,4740,10.1
+Blinkit,2026-03,refund,635,6400,9.9
+Blinkit,2026-04,refund,551,5477,10.1
+Blinkit,2026-05,refund,711,7134,10.0
+Blinkit,2026-06,refund,713,6236,11.4
+Blinkit,2026-07,refund,721,6183,11.7
+Blinkit,2026-08,refund,827,6507,12.7
+Blinkit,2026-09,refund,805,6039,13.3
+Blinkit,2026-10,refund,752,5411,13.9
+Blinkit,2025-12,wrong_damaged_item,353,4172,8.5
+Blinkit,2026-01,wrong_damaged_item,355,4367,8.1
+Blinkit,2026-02,wrong_damaged_item,378,4740,8.0
+Blinkit,2026-03,wrong_damaged_item,500,6400,7.8
+Blinkit,2026-04,wrong_damaged_item,418,5477,7.6
+Blinkit,2026-05,wrong_damaged_item,563,7134,7.9
+Blinkit,2026-06,wrong_damaged_item,544,6236,8.7
+Blinkit,2026-07,wrong_damaged_item,606,6183,9.8
+Blinkit,2026-08,wrong_damaged_item,636,6507,9.8
+Blinkit,2026-09,wrong_damaged_item,578,6039,9.6
+Blinkit,2026-10,wrong_damaged_item,482,5411,8.9
+Swiggy Instamart,2025-12,app_performance,10,779,1.3
+Swiggy Instamart,2026-01,app_performance,18,781,2.3
+Swiggy Instamart,2026-02,app_performance,24,926,2.6
+Swiggy Instamart,2026-03,app_performance,24,1011,2.4
+Swiggy Instamart,2026-04,app_performance,22,1006,2.2
+Swiggy Instamart,2026-05,app_performance,25,1080,2.3
+Swiggy Instamart,2026-06,app_performance,16,965,1.7
+Swiggy Instamart,2026-07,app_performance,18,1075,1.7
+Swiggy Instamart,2026-08,app_performance,29,1128,2.6
+Swiggy Instamart,2026-09,app_performance,21,1050,2.0
+Swiggy Instamart,2026-10,app_performance,14,936,1.5
+Swiggy Instamart,2025-12,availability_search,78,779,10.0
+Swiggy Instamart,2026-01,availability_search,64,781,8.2
+Swiggy Instamart,2026-02,availability_search,63,926,6.8
+Swiggy Instamart,2026-03,availability_search,78,1011,7.7
+Swiggy Instamart,2026-04,availability_search,74,1006,7.4
+Swiggy Instamart,2026-05,availability_search,85,1080,7.9
+Swiggy Instamart,2026-06,availability_search,63,965,6.5
+Swiggy Instamart,2026-07,availability_search,73,1075,6.8
+Swiggy Instamart,2026-08,availability_search,77,1128,6.8
+Swiggy Instamart,2026-09,availability_search,79,1050,7.5
+Swiggy Instamart,2026-10,availability_search,75,936,8.0
+Swiggy Instamart,2025-12,customer_support,128,779,16.4
+Swiggy Instamart,2026-01,customer_support,115,781,14.7
+Swiggy Instamart,2026-02,customer_support,146,926,15.8
+Swiggy Instamart,2026-03,customer_support,140,1011,13.8
+Swiggy Instamart,2026-04,customer_support,206,1006,20.5
+Swiggy Instamart,2026-05,customer_support,209,1080,19.4
+Swiggy Instamart,2026-06,customer_support,176,965,18.2
+Swiggy Instamart,2026-07,customer_support,214,1075,19.9
+Swiggy Instamart,2026-08,customer_support,258,1128,22.9
+Swiggy Instamart,2026-09,customer_support,250,1050,23.8
+Swiggy Instamart,2026-10,customer_support,223,936,23.8
+Swiggy Instamart,2025-12,delivery_partner,58,779,7.4
+Swiggy Instamart,2026-01,delivery_partner,50,781,6.4
+Swiggy Instamart,2026-02,delivery_partner,85,926,9.2
+Swiggy Instamart,2026-03,delivery_partner,74,1011,7.3
+Swiggy Instamart,2026-04,delivery_partner,74,1006,7.4
+Swiggy Instamart,2026-05,delivery_partner,84,1080,7.8
+Swiggy Instamart,2026-06,delivery_partner,66,965,6.8
+Swiggy Instamart,2026-07,delivery_partner,70,1075,6.5
+Swiggy Instamart,2026-08,delivery_partner,86,1128,7.6
+Swiggy Instamart,2026-09,delivery_partner,74,1050,7.0
+Swiggy Instamart,2026-10,delivery_partner,71,936,7.6
+Swiggy Instamart,2025-12,item_quality,59,779,7.6
+Swiggy Instamart,2026-01,item_quality,62,781,7.9
+Swiggy Instamart,2026-02,item_quality,66,926,7.1
+Swiggy Instamart,2026-03,item_quality,82,1011,8.1
+Swiggy Instamart,2026-04,item_quality,96,1006,9.5
+Swiggy Instamart,2026-05,item_quality,102,1080,9.4
+Swiggy Instamart,2026-06,item_quality,77,965,8.0
+Swiggy Instamart,2026-07,item_quality,104,1075,9.7
+Swiggy Instamart,2026-08,item_quality,126,1128,11.2
+Swiggy Instamart,2026-09,item_quality,126,1050,12.0
+Swiggy Instamart,2026-10,item_quality,107,936,11.4
+Swiggy Instamart,2025-12,late_delivery,92,779,11.8
+Swiggy Instamart,2026-01,late_delivery,106,781,13.6
+Swiggy Instamart,2026-02,late_delivery,100,926,10.8
+Swiggy Instamart,2026-03,late_delivery,119,1011,11.8
+Swiggy Instamart,2026-04,late_delivery,140,1006,13.9
+Swiggy Instamart,2026-05,late_delivery,121,1080,11.2
+Swiggy Instamart,2026-06,late_delivery,96,965,9.9
+Swiggy Instamart,2026-07,late_delivery,97,1075,9.0
+Swiggy Instamart,2026-08,late_delivery,119,1128,10.5
+Swiggy Instamart,2026-09,late_delivery,105,1050,10.0
+Swiggy Instamart,2026-10,late_delivery,77,936,8.2
+Swiggy Instamart,2025-12,login_otp,27,779,3.5
+Swiggy Instamart,2026-01,login_otp,21,781,2.7
+Swiggy Instamart,2026-02,login_otp,22,926,2.4
+Swiggy Instamart,2026-03,login_otp,27,1011,2.7
+Swiggy Instamart,2026-04,login_otp,27,1006,2.7
+Swiggy Instamart,2026-05,login_otp,27,1080,2.5
+Swiggy Instamart,2026-06,login_otp,13,965,1.3
+Swiggy Instamart,2026-07,login_otp,30,1075,2.8
+Swiggy Instamart,2026-08,login_otp,30,1128,2.7
+Swiggy Instamart,2026-09,login_otp,26,1050,2.5
+Swiggy Instamart,2026-10,login_otp,22,936,2.4
+Swiggy Instamart,2025-12,order_cancellation,59,779,7.6
+Swiggy Instamart,2026-01,order_cancellation,70,781,9.0
+Swiggy Instamart,2026-02,order_cancellation,67,926,7.2
+Swiggy Instamart,2026-03,order_cancellation,90,1011,8.9
+Swiggy Instamart,2026-04,order_cancellation,86,1006,8.5
+Swiggy Instamart,2026-05,order_cancellation,76,1080,7.0
+Swiggy Instamart,2026-06,order_cancellation,54,965,5.6
+Swiggy Instamart,2026-07,order_cancellation,82,1075,7.6
+Swiggy Instamart,2026-08,order_cancellation,96,1128,8.5
+Swiggy Instamart,2026-09,order_cancellation,75,1050,7.1
+Swiggy Instamart,2026-10,order_cancellation,87,936,9.3
+Swiggy Instamart,2025-12,payment_failure,44,779,5.6
+Swiggy Instamart,2026-01,payment_failure,56,781,7.2
+Swiggy Instamart,2026-02,payment_failure,61,926,6.6
+Swiggy Instamart,2026-03,payment_failure,78,1011,7.7
+Swiggy Instamart,2026-04,payment_failure,67,1006,6.7
+Swiggy Instamart,2026-05,payment_failure,85,1080,7.9
+Swiggy Instamart,2026-06,payment_failure,61,965,6.3
+Swiggy Instamart,2026-07,payment_failure,96,1075,8.9
+Swiggy Instamart,2026-08,payment_failure,75,1128,6.6
+Swiggy Instamart,2026-09,payment_failure,52,1050,5.0
+Swiggy Instamart,2026-10,payment_failure,58,936,6.2
+Swiggy Instamart,2025-12,pricing_fees,138,779,17.7
+Swiggy Instamart,2026-01,pricing_fees,141,781,18.1
+Swiggy Instamart,2026-02,pricing_fees,193,926,20.8
+Swiggy Instamart,2026-03,pricing_fees,191,1011,18.9
+Swiggy Instamart,2026-04,pricing_fees,210,1006,20.9
+Swiggy Instamart,2026-05,pricing_fees,217,1080,20.1
+Swiggy Instamart,2026-06,pricing_fees,201,965,20.8
+Swiggy Instamart,2026-07,pricing_fees,227,1075,21.1
+Swiggy Instamart,2026-08,pricing_fees,216,1128,19.1
+Swiggy Instamart,2026-09,pricing_fees,213,1050,20.3
+Swiggy Instamart,2026-10,pricing_fees,162,936,17.3
+Swiggy Instamart,2025-12,refund,125,779,16.0
+Swiggy Instamart,2026-01,refund,116,781,14.9
+Swiggy Instamart,2026-02,refund,114,926,12.3
+Swiggy Instamart,2026-03,refund,131,1011,13.0
+Swiggy Instamart,2026-04,refund,156,1006,15.5
+Swiggy Instamart,2026-05,refund,159,1080,14.7
+Swiggy Instamart,2026-06,refund,138,965,14.3
+Swiggy Instamart,2026-07,refund,185,1075,17.2
+Swiggy Instamart,2026-08,refund,180,1128,16.0
+Swiggy Instamart,2026-09,refund,172,1050,16.4
+Swiggy Instamart,2026-10,refund,163,936,17.4
+Swiggy Instamart,2025-12,wrong_damaged_item,82,779,10.5
+Swiggy Instamart,2026-01,wrong_damaged_item,56,781,7.2
+Swiggy Instamart,2026-02,wrong_damaged_item,79,926,8.5
+Swiggy Instamart,2026-03,wrong_damaged_item,84,1011,8.3
+Swiggy Instamart,2026-04,wrong_damaged_item,113,1006,11.2
+Swiggy Instamart,2026-05,wrong_damaged_item,112,1080,10.4
+Swiggy Instamart,2026-06,wrong_damaged_item,113,965,11.7
+Swiggy Instamart,2026-07,wrong_damaged_item,123,1075,11.4
+Swiggy Instamart,2026-08,wrong_damaged_item,140,1128,12.4
+Swiggy Instamart,2026-09,wrong_damaged_item,135,1050,12.9
+Swiggy Instamart,2026-10,wrong_damaged_item,99,936,10.6
+Zepto,2025-12,app_performance,42,1735,2.4
+Zepto,2026-01,app_performance,45,2018,2.2
+Zepto,2026-02,app_performance,45,2262,2.0
+Zepto,2026-03,app_performance,66,2621,2.5
+Zepto,2026-04,app_performance,57,3029,1.9
+Zepto,2026-05,app_performance,89,3412,2.6
+Zepto,2026-06,app_performance,72,2722,2.6
+Zepto,2026-07,app_performance,60,2758,2.2
+Zepto,2026-08,app_performance,52,2824,1.8
+Zepto,2026-09,app_performance,42,2444,1.7
+Zepto,2026-10,app_performance,29,2018,1.4
+Zepto,2025-12,availability_search,122,1735,7.0
+Zepto,2026-01,availability_search,96,2018,4.8
+Zepto,2026-02,availability_search,106,2262,4.7
+Zepto,2026-03,availability_search,175,2621,6.7
+Zepto,2026-04,availability_search,168,3029,5.5
+Zepto,2026-05,availability_search,162,3412,4.7
+Zepto,2026-06,availability_search,138,2722,5.1
+Zepto,2026-07,availability_search,149,2758,5.4
+Zepto,2026-08,availability_search,136,2824,4.8
+Zepto,2026-09,availability_search,127,2444,5.2
+Zepto,2026-10,availability_search,84,2018,4.2
+Zepto,2025-12,customer_support,491,1735,28.3
+Zepto,2026-01,customer_support,704,2018,34.9
+Zepto,2026-02,customer_support,779,2262,34.4
+Zepto,2026-03,customer_support,787,2621,30.0
+Zepto,2026-04,customer_support,1056,3029,34.9
+Zepto,2026-05,customer_support,1225,3412,35.9
+Zepto,2026-06,customer_support,901,2722,33.1
+Zepto,2026-07,customer_support,1022,2758,37.1
+Zepto,2026-08,customer_support,1082,2824,38.3
+Zepto,2026-09,customer_support,884,2444,36.2
+Zepto,2026-10,customer_support,728,2018,36.1
+Zepto,2025-12,delivery_partner,223,1735,12.9
+Zepto,2026-01,delivery_partner,212,2018,10.5
+Zepto,2026-02,delivery_partner,239,2262,10.6
+Zepto,2026-03,delivery_partner,293,2621,11.2
+Zepto,2026-04,delivery_partner,291,3029,9.6
+Zepto,2026-05,delivery_partner,355,3412,10.4
+Zepto,2026-06,delivery_partner,311,2722,11.4
+Zepto,2026-07,delivery_partner,301,2758,10.9
+Zepto,2026-08,delivery_partner,291,2824,10.3
+Zepto,2026-09,delivery_partner,268,2444,11.0
+Zepto,2026-10,delivery_partner,195,2018,9.7
+Zepto,2025-12,item_quality,179,1735,10.3
+Zepto,2026-01,item_quality,272,2018,13.5
+Zepto,2026-02,item_quality,303,2262,13.4
+Zepto,2026-03,item_quality,283,2621,10.8
+Zepto,2026-04,item_quality,514,3029,17.0
+Zepto,2026-05,item_quality,563,3412,16.5
+Zepto,2026-06,item_quality,475,2722,17.5
+Zepto,2026-07,item_quality,511,2758,18.5
+Zepto,2026-08,item_quality,555,2824,19.7
+Zepto,2026-09,item_quality,413,2444,16.9
+Zepto,2026-10,item_quality,330,2018,16.4
+Zepto,2025-12,late_delivery,289,1735,16.7
+Zepto,2026-01,late_delivery,335,2018,16.6
+Zepto,2026-02,late_delivery,405,2262,17.9
+Zepto,2026-03,late_delivery,595,2621,22.7
+Zepto,2026-04,late_delivery,642,3029,21.2
+Zepto,2026-05,late_delivery,771,3412,22.6
+Zepto,2026-06,late_delivery,523,2722,19.2
+Zepto,2026-07,late_delivery,360,2758,13.1
+Zepto,2026-08,late_delivery,375,2824,13.3
+Zepto,2026-09,late_delivery,336,2444,13.7
+Zepto,2026-10,late_delivery,278,2018,13.8
+Zepto,2025-12,login_otp,88,1735,5.1
+Zepto,2026-01,login_otp,135,2018,6.7
+Zepto,2026-02,login_otp,118,2262,5.2
+Zepto,2026-03,login_otp,85,2621,3.2
+Zepto,2026-04,login_otp,77,3029,2.5
+Zepto,2026-05,login_otp,84,3412,2.5
+Zepto,2026-06,login_otp,76,2722,2.8
+Zepto,2026-07,login_otp,94,2758,3.4
+Zepto,2026-08,login_otp,102,2824,3.6
+Zepto,2026-09,login_otp,113,2444,4.6
+Zepto,2026-10,login_otp,86,2018,4.3
+Zepto,2025-12,order_cancellation,126,1735,7.3
+Zepto,2026-01,order_cancellation,163,2018,8.1
+Zepto,2026-02,order_cancellation,159,2262,7.0
+Zepto,2026-03,order_cancellation,258,2621,9.8
+Zepto,2026-04,order_cancellation,220,3029,7.3
+Zepto,2026-05,order_cancellation,264,3412,7.7
+Zepto,2026-06,order_cancellation,207,2722,7.6
+Zepto,2026-07,order_cancellation,171,2758,6.2
+Zepto,2026-08,order_cancellation,168,2824,5.9
+Zepto,2026-09,order_cancellation,135,2444,5.5
+Zepto,2026-10,order_cancellation,120,2018,5.9
+Zepto,2025-12,payment_failure,113,1735,6.5
+Zepto,2026-01,payment_failure,91,2018,4.5
+Zepto,2026-02,payment_failure,110,2262,4.9
+Zepto,2026-03,payment_failure,163,2621,6.2
+Zepto,2026-04,payment_failure,159,3029,5.2
+Zepto,2026-05,payment_failure,171,3412,5.0
+Zepto,2026-06,payment_failure,160,2722,5.9
+Zepto,2026-07,payment_failure,141,2758,5.1
+Zepto,2026-08,payment_failure,134,2824,4.7
+Zepto,2026-09,payment_failure,116,2444,4.7
+Zepto,2026-10,payment_failure,75,2018,3.7
+Zepto,2025-12,pricing_fees,124,1735,7.1
+Zepto,2026-01,pricing_fees,118,2018,5.8
+Zepto,2026-02,pricing_fees,157,2262,6.9
+Zepto,2026-03,pricing_fees,182,2621,6.9
+Zepto,2026-04,pricing_fees,217,3029,7.2
+Zepto,2026-05,pricing_fees,199,3412,5.8
+Zepto,2026-06,pricing_fees,182,2722,6.7
+Zepto,2026-07,pricing_fees,215,2758,7.8
+Zepto,2026-08,pricing_fees,209,2824,7.4
+Zepto,2026-09,pricing_fees,225,2444,9.2
+Zepto,2026-10,pricing_fees,183,2018,9.1
+Zepto,2025-12,refund,314,1735,18.1
+Zepto,2026-01,refund,387,2018,19.2
+Zepto,2026-02,refund,427,2262,18.9
+Zepto,2026-03,refund,380,2621,14.5
+Zepto,2026-04,refund,600,3029,19.8
+Zepto,2026-05,refund,613,3412,18.0
+Zepto,2026-06,refund,498,2722,18.3
+Zepto,2026-07,refund,566,2758,20.5
+Zepto,2026-08,refund,677,2824,24.0
+Zepto,2026-09,refund,481,2444,19.7
+Zepto,2026-10,refund,450,2018,22.3
+Zepto,2025-12,wrong_damaged_item,216,1735,12.4
+Zepto,2026-01,wrong_damaged_item,324,2018,16.1
+Zepto,2026-02,wrong_damaged_item,368,2262,16.3
+Zepto,2026-03,wrong_damaged_item,324,2621,12.4
+Zepto,2026-04,wrong_damaged_item,458,3029,15.1
+Zepto,2026-05,wrong_damaged_item,473,3412,13.9
+Zepto,2026-06,wrong_damaged_item,404,2722,14.8
+Zepto,2026-07,wrong_damaged_item,450,2758,16.3
+Zepto,2026-08,wrong_damaged_item,504,2824,17.8
+Zepto,2026-09,wrong_damaged_item,423,2444,17.3
+Zepto,2026-10,wrong_damaged_item,362,2018,17.9

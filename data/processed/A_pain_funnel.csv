@@ -1,0 +1,28 @@
+app,journey_stage,reviews,negative_reviews,pct_of_negative
+Blinkit,1. Onboarding,861,67518,1.3
+Blinkit,2. Discovery,4036,67518,6.0
+Blinkit,3. Checkout,11776,67518,17.4
+Blinkit,4. Payment,4337,67518,6.4
+Blinkit,5. Delivery,22902,67518,33.9
+Blinkit,6. Post-order,10456,67518,15.5
+Blinkit,7. Support,9667,67518,14.3
+Blinkit,Throughout,1121,67518,1.7
+Blinkit,Unclassified,20432,67518,30.3
+Swiggy Instamart,1. Onboarding,296,11584,2.6
+Swiggy Instamart,2. Discovery,884,11584,7.6
+Swiggy Instamart,3. Checkout,2265,11584,19.6
+Swiggy Instamart,4. Payment,800,11584,6.9
+Swiggy Instamart,5. Delivery,3727,11584,32.2
+Swiggy Instamart,6. Post-order,2353,11584,20.3
+Swiggy Instamart,7. Support,2238,11584,19.3
+Swiggy Instamart,Throughout,234,11584,2.0
+Swiggy Instamart,Unclassified,3416,11584,29.5
+Zepto,1. Onboarding,1136,29483,3.9
+Zepto,2. Discovery,1579,29483,5.4
+Zepto,3. Checkout,2190,29483,7.4
+Zepto,4. Payment,1521,29483,5.2
+Zepto,5. Delivery,14293,29483,48.5
+Zepto,6. Post-order,7207,29483,24.4
+Zepto,7. Support,10159,29483,34.5
+Zepto,Throughout,634,29483,2.2
+Zepto,Unclassified,6570,29483,22.3

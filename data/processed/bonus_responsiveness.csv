@@ -1,0 +1,4 @@
+app,negative_reviews,replied,pct_replied,median_hours_to_reply,distinct_reply_texts,pct_most_common_reply
+Blinkit,84158,81791,97.2,0.21,20773,64.4
+Zepto,31820,30629,96.3,0.03,27,97.3
+Swiggy Instamart,14243,13099,92.0,0.09,200,10.6

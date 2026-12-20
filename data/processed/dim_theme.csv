@@ -1,0 +1,14 @@
+theme,theme_name,journey_stage,stage_order
+login_otp,Login / OTP,1. Onboarding,1
+availability_search,Availability & search,2. Discovery,2
+pricing_fees,Pricing & fees,3. Checkout,3
+payment_failure,Payment problems,4. Payment,4
+delivery_partner,Delivery partner,5. Delivery,5
+item_quality,Item quality,5. Delivery,5
+late_delivery,Delivery time,5. Delivery,5
+wrong_damaged_item,Wrong / missing / damaged item,5. Delivery,5
+order_cancellation,Order cancellation,6. Post-order,6
+refund,Refunds & returns,6. Post-order,6
+customer_support,Customer support,7. Support,7
+app_performance,App bugs & speed,Throughout,8
+other,Unclassified,Unclassified,9

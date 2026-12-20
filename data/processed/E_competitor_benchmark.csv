@@ -1,0 +1,37 @@
+app,theme,pct_of_negative,three_app_average,gap_pp,verdict
+Blinkit,app_performance,1.7,2.0,-0.3,similar (industry-wide)
+Swiggy Instamart,app_performance,2.0,2.0,0.0,similar (industry-wide)
+Zepto,app_performance,2.2,2.0,0.2,similar (industry-wide)
+Blinkit,availability_search,6.0,6.3,-0.3,similar (industry-wide)
+Swiggy Instamart,availability_search,7.6,6.3,1.3,similar (industry-wide)
+Zepto,availability_search,5.4,6.3,-0.9,similar (industry-wide)
+Blinkit,customer_support,14.3,22.7,-8.4,better than others
+Swiggy Instamart,customer_support,19.3,22.7,-3.4,better than others
+Zepto,customer_support,34.5,22.7,11.8,worse than others
+Blinkit,delivery_partner,9.3,9.1,0.2,similar (industry-wide)
+Swiggy Instamart,delivery_partner,7.3,9.1,-1.8,similar (industry-wide)
+Zepto,delivery_partner,10.6,9.1,1.5,similar (industry-wide)
+Blinkit,item_quality,8.1,11.0,-2.9,similar (industry-wide)
+Swiggy Instamart,item_quality,9.3,11.0,-1.7,similar (industry-wide)
+Zepto,item_quality,15.7,11.0,4.7,worse than others
+Blinkit,late_delivery,12.5,13.6,-1.1,similar (industry-wide)
+Swiggy Instamart,late_delivery,10.9,13.6,-2.7,similar (industry-wide)
+Zepto,late_delivery,17.4,13.6,3.8,worse than others
+Blinkit,login_otp,1.3,2.6,-1.3,similar (industry-wide)
+Swiggy Instamart,login_otp,2.6,2.6,0.0,similar (industry-wide)
+Zepto,login_otp,3.9,2.6,1.3,similar (industry-wide)
+Blinkit,order_cancellation,5.1,6.7,-1.6,similar (industry-wide)
+Swiggy Instamart,order_cancellation,7.9,6.7,1.2,similar (industry-wide)
+Zepto,order_cancellation,7.0,6.7,0.3,similar (industry-wide)
+Blinkit,payment_failure,6.4,6.2,0.2,similar (industry-wide)
+Swiggy Instamart,payment_failure,6.9,6.2,0.7,similar (industry-wide)
+Zepto,payment_failure,5.2,6.2,-1.0,similar (industry-wide)
+Blinkit,pricing_fees,17.4,14.8,2.6,similar (industry-wide)
+Swiggy Instamart,pricing_fees,19.6,14.8,4.8,worse than others
+Zepto,pricing_fees,7.4,14.8,-7.4,better than others
+Blinkit,refund,11.5,15.3,-3.8,better than others
+Swiggy Instamart,refund,15.2,15.3,-0.1,similar (industry-wide)
+Zepto,refund,19.3,15.3,4.0,worse than others
+Blinkit,wrong_damaged_item,8.6,11.5,-2.9,similar (industry-wide)
+Swiggy Instamart,wrong_damaged_item,10.4,11.5,-1.1,similar (industry-wide)
+Zepto,wrong_damaged_item,15.4,11.5,3.9,worse than others
