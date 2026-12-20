@@ -1,0 +1,6 @@
+step,rows_before,rows_removed,rows_after
+1. Remove duplicate review_ids,627885,0,627885
+2. Remove emoji-only / empty reviews,627885,13253,614632
+3. Remove reviews with < 3 words,614632,328560,286072
+4. Remove non-English/Hinglish reviews,286072,1756,284316
+5. Lowercase + fix misspellings (7596 reviews fixed),284316,0,284316
