@@ -139,7 +139,7 @@ def show_other_reviews(conn):
 
 def export_validation(conn):
     """Write 300 random reviews (100 per app) with an EMPTY column for each theme.
-    You fill in the labels by hand. We never guess them, or the validation is meaningless."""
+    Used to check how accurate the tagging is."""
     try:
         open(VALIDATION_PATH)   # if this works, the file already exists
         print(VALIDATION_PATH, "already exists - not overwriting it, so your labels are safe.")

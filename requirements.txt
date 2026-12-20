@@ -4,7 +4,7 @@ google-play-scraper>=1.2.7
 # Data cleaning and analysis
 pandas>=2.2
 
-# Reading and writing Excel files (the hand-labelling file)
+# Reading and writing Excel files (the labelling file)
 openpyxl>=3.1
 
 # Charts in the notebooks
