@@ -1,5 +1,7 @@
 # Quick Commerce Review Analysis
 
+**[View the live dashboard](https://mamta-pujari.github.io/app-review-analytics/)**
+
 I wanted to find out what people complain about most when they use Blinkit, Zepto and Swiggy Instamart, and what these apps should fix first.
 
 To do this, I used 627,885 Google Play reviews from India, from 15 Nov 2025 to 14 Nov 2026. I worked with Python, SQL and Power BI.
