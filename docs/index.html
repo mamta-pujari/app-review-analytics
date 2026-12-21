@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Commerce Review Analysis · Blinkit vs Zepto vs Swiggy Instamart</title>
+<meta name="description" content="What 628K Google Play reviews say about Blinkit, Zepto and Swiggy Instamart, and what each app should fix first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --border: #e4e7ec;
+    --text: #15181d;
+    --text-2: #5b6472;
+    --text-3: #8a93a1;
+    --grid: #eef0f3;
+    --accent: #15181d;
+    --blinkit: #00a07a;
+    --instamart: #f47230;
+    --zepto: #6a4ce2;
+    --worse: #d93c3c;
+    --worse-bg: #fdecec;
+    --better: #0b7a55;
+    --better-bg: #e5f5ee;
+    --neutral-mark: #aab3c0;
+    --chip-off: #f0f2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --bg: #0f1216;
+      --surface: #161a1f;
+      --border: #262c34;
+      --text: #eef0f3;
+      --text-2: #a3acb9;
+      --text-3: #737d8a;
+      --grid: #222830;
+      --accent: #eef0f3;
+      --blinkit: #00b07f;
+      --instamart: #e76624;
+      --zepto: #9887ef;
+      --worse: #eb6263;
+      --worse-bg: #3a1d1f;
+      --better: #3cc99a;
+      --better-bg: #12302a;
+      --neutral-mark: #5d6774;
+      --chip-off: #1e232a;
+    }
+  }
+  :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f1216;
+      --surface: #161a1f;
+      --border: #262c34;
+      --text: #eef0f3;
+      --text-2: #a3acb9;
+      --text-3: #737d8a;
+      --grid: #222830;
+      --accent: #eef0f3;
+      --blinkit: #00b07f;
+      --instamart: #e76624;
+      --zepto: #9887ef;
+      --worse: #eb6263;
+      --worse-bg: #3a1d1f;
+      --better: #3cc99a;
+      --better-bg: #12302a;
+      --neutral-mark: #5d6774;
+      --chip-off: #1e232a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .hero { padding-top: 40px; padding-bottom: 28px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 0 0 10px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.02em; }
+  .lede { font-size: 17px; color: var(--text-2); max-width: 760px; margin: 0 0 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--text-2); align-items: center; }
+  .meta b { color: var(--text); font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13px; color: var(--text); background: var(--surface); }
+  .btn:hover { border-color: var(--text-3); }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  nav.tabs { display: flex; gap: 4px; overflow-x: auto; }
+  nav.tabs button {
+    font: inherit; font-weight: 600; font-size: 14px; color: var(--text-2);
+    background: none; border: 0; border-bottom: 2px solid transparent;
+    padding: 12px 14px; cursor: pointer; white-space: nowrap;
+  }
+  nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  nav.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
+
+  /* Filter bar */
+  .filters { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+  .filters .wrap { display: flex; align-items: center; gap: 10px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+  .filters .label { font-size: 13px; color: var(--text-2); margin-right: 4px; }
+  .chip {
+    font: inherit; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer;
+  }
+  .chip .sw { width: 10px; height: 10px; border-radius: 3px; }
+  .chip[aria-pressed="false"] { background: var(--chip-off); color: var(--text-3); }
+  .chip[aria-pressed="false"] .sw { opacity: .3; }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .filters .hint { font-size: 12px; color: var(--text-3); margin-left: auto; }
+
+  main { padding: 28px 0 48px; }
+  section.page { display: none; }
+  section.page.active { display: block; }
+  .page-intro { margin: 0 0 20px; max-width: 820px; }
+  .page-intro h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .page-intro p { margin: 0; color: var(--text-2); }
+
+  /* KPI tiles */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .kpi .k-label { font-size: 13px; color: var(--text-2); display: flex; align-items: center; gap: 8px; }
+  .kpi .k-label .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .kpi .k-val { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi .k-val small { font-size: 16px; font-weight: 600; color: var(--text-2); margin-left: 2px; }
+  .kpi .k-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+  /* Cards */
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 12px; min-width: 0; }
+  .span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-7 { grid-column: span 7; }
+  .span-6 { grid-column: span 6; } .span-5 { grid-column: span 5; } .span-4 { grid-column: span 4; }
+  @media (max-width: 900px) { .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; } }
+  .card h3 { font-size: 15px; margin: 0; font-weight: 700; }
+  .card .sub { font-size: 13px; color: var(--text-2); margin: 2px 0 8px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .chart { width: 100%; height: 320px; }
+  .chart.tall { height: 420px; }
+  .tablebtn { font: inherit; font-size: 12px; color: var(--text-2); background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  .tablebtn:hover { color: var(--text); }
+  .datatable { display: none; max-height: 320px; overflow: auto; margin-bottom: 8px; }
+  .datatable.show { display: block; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; color: var(--text-2); position: sticky; top: 0; background: var(--surface); }
+  td.num, th.num { text-align: right; }
+
+  select { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+
+  .insight { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; }
+  .insight h3 { margin: 0 0 8px; font-size: 15px; }
+  .insight ul, .insight ol { margin: 0; padding-left: 20px; }
+  .insight li { margin: 4px 0; }
+  .insight li b { font-weight: 700; }
+
+  .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.worse { color: var(--worse); background: var(--worse-bg); }
+  .tag.better { color: var(--better); background: var(--better-bg); }
+  .tag.similar { color: var(--text-2); background: var(--chip-off); }
+
+  .legend-inline { display: flex; gap: 16px; font-size: 12px; color: var(--text-2); flex-wrap: wrap; }
+  .legend-inline span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-inline i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Bench heat table */
+  .bench td.cell { text-align: center; font-weight: 600; }
+  .bench td.cell div { border-radius: 6px; padding: 4px 0; }
+  .bench td.cell .w { background: var(--worse-bg); color: var(--worse); }
+  .bench td.cell .b { background: var(--better-bg); color: var(--better); }
+  .bench td.cell .s { color: var(--text-2); }
+
+  /* Reviews */
+  .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 10px; }
+  .review { border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 14px; }
+  .review .r-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
+  .review .stars { color: var(--text); font-weight: 700; letter-spacing: 1px; }
+  .review p { margin: 0; color: var(--text); }
+  .review .r-app { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-2); }
+  .review .r-app i { width: 8px; height: 8px; border-radius: 2px; }
+
+  /* Method */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .step .n { font-size: 12px; font-weight: 700; color: var(--text-3); }
+  .step h4 { margin: 4px 0 4px; font-size: 15px; }
+  .step p { margin: 0; font-size: 14px; color: var(--text-2); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .stack span { font-size: 12px; font-weight: 600; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; color: var(--text-2); }
+  .caveats li { color: var(--text-2); margin: 4px 0; }
+
+  footer { border-top: 1px solid var(--border); padding: 24px 0 40px; font-size: 13px; color: var(--text-3); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <p class="eyebrow">Data analytics case study</p>
+    <h1>What 628K app reviews say about India's quick-commerce apps</h1>
+    <p class="lede">I analysed a year of Google Play reviews for <b>Blinkit</b>, <b>Zepto</b> and <b>Swiggy Instamart</b> to find what customers complain about most, which problems are growing, and what each app should fix first.</p>
+    <div class="meta">
+      <span>By <b>Mamta Pujari</b></span>
+      <span>Reviews from <b>15 Nov 2025 – 14 Nov 2026</b></span>
+      <span>Python · SQL (SQLite) · Power BI</span>
+      <a class="btn" href="https://github.com/mamta-pujari/app-review-analytics" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        View code on GitHub
+      </a>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Dashboard pages">
+      <button role="tab" aria-selected="true" data-page="overview">1 · Overview</button>
+      <button role="tab" aria-selected="false" data-page="pain">2 · Customer pain points</button>
+      <button role="tab" aria-selected="false" data-page="priority">3 · What to fix first</button>
+      <button role="tab" aria-selected="false" data-page="method">How I did it</button>
+    </nav>
+  </div>
+</header>
+
+<div class="filters" id="filterbar">
+  <div class="wrap">
+    <span class="label">Apps shown:</span>
+    <span id="chips"></span>
+    <span class="hint">Click an app to hide or show it · hover any chart for exact numbers</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="page active" id="page-overview" role="tabpanel">
+    <div class="kpis" id="kpi-overview"></div>
+    <div class="grid">
+      <div class="card span-6">
+        <div class="card-head"><div><h3>Average star rating by month</h3><p class="sub">Zepto trails the other two all year, and fell to its lowest in April.</p></div><button class="tablebtn" data-table="t-rating">Table</button></div>
+        <div class="datatable" id="t-rating"></div>
+        <div class="chart" id="c-rating" role="img" aria-label="Line chart of average rating by month for each app"></div>
+      </div>
+      <div class="card span-6">
+        <div class="card-head"><div><h3>Share of reviews that are negative (1–2 stars)</h3><p class="sub">About 2 in 5 Zepto reviews are negative, against about 1 in 5 for the others.</p></div><button class="tablebtn" data-table="t-neg">Table</button></div>
+        <div class="datatable" id="t-neg"></div>
+        <div class="chart" id="c-neg" role="img" aria-label="Line chart of percent negative reviews by month"></div>
+      </div>
+      <div class="card span-12">
+        <div class="card-head"><div><h3>Number of reviews per month</h3><p class="sub">Blinkit gets most of the reviews, so it dominates the totals. That's why the analysis compares apps by percentages instead of counts.</p></div><button class="tablebtn" data-table="t-vol">Table</button></div>
+        <div class="datatable" id="t-vol"></div>
+        <div class="chart" id="c-vol" role="img" aria-label="Grouped bar chart of review counts per month"></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-3);margin-top:10px">Monthly charts show full months only (Dec 2025 – Oct 2026).</p>
+  </section>
+
+  <!-- ============ PAIN POINTS ============ -->
+  <section class="page" id="page-pain" role="tabpanel">
+    <div class="page-intro">
+      <h2>Where do customers run into problems?</h2>
+      <p>Each negative review was tagged with the problems it mentions, and each problem maps to a stage of the customer journey, from opening the app to contacting support.</p>
+    </div>
+    <div class="kpis" id="kpi-pain"></div>
+    <div class="grid">
+      <div class="card span-6">
+        <div class="card-head"><div><h3>Problems by journey stage</h3><p class="sub">% of each app's negative reviews that mention the stage. A review can mention more than one.</p></div><button class="tablebtn" data-table="t-funnel">Table</button></div>
+        <div class="datatable" id="t-funnel"></div>
+        <div class="chart tall" id="c-funnel" role="img" aria-label="Grouped horizontal bar chart of negative review share by journey stage"></div>
+      </div>
+      <div class="card span-6">
+        <div class="card-head"><div><h3>Which problems are getting worse?</h3><p class="sub">Right = more common now. Up = growing since Feb–Apr. Bubble size = number of negative reviews. Averaged over the apps shown.</p></div><button class="tablebtn" data-table="t-bubble">Table</button></div>
+        <div class="legend-inline"><span><i style="background:var(--worse)"></i>Growing (up 2+ points)</span><span><i style="background:var(--neutral-mark)"></i>Flat or shrinking</span></div>
+        <div class="datatable" id="t-bubble"></div>
+        <div class="chart tall" id="c-bubble" role="img" aria-label="Bubble chart of problem share versus change"></div>
+      </div>
+      <div class="card span-7">
+        <div class="card-head"><div><h3>How each app compares with the other two</h3><p class="sub">% of negative reviews per problem. Coloured when an app is clearly better or worse than the three-app average.</p></div></div>
+        <div style="overflow-x:auto"><table class="bench" id="bench"></table></div>
+      </div>
+      <div class="span-5" style="display:flex">
+        <div class="insight" style="flex:1">
+          <h3>Key insights</h3>
+          <ul>
+            <li><b>Delivery is the biggest problem area</b> for all three apps, and worst for Zepto: it shows up in <b>48.5%</b> of Zepto's negative reviews.</li>
+            <li><b>Customer support grew the most.</b> On average across the apps it went from about 21% to 26% of negative reviews (Feb–Apr to Aug–Oct), and it grew in every app.</li>
+            <li><b>Refunds, item quality and wrong or damaged items</b> are also growing on average.</li>
+            <li><b>Delivery time is now a smaller share of complaints.</b> It went from about 16% to 12% of negative reviews.</li>
+            <li>Zepto is worse than the average on support (+11.8 points), item quality, delivery time, refunds and wrong items, but <b>better on pricing</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIORITY ============ -->
+  <section class="page" id="page-priority" role="tabpanel">
+    <div class="page-intro">
+      <h2>What should these apps fix first?</h2>
+      <p>Problems are ranked by how often they appear in negative reviews. Red means the problem is growing.</p>
+    </div>
+    <div class="kpis" id="kpi-priority"></div>
+    <div class="grid">
+      <div class="card span-6">
+        <div class="card-head">
+          <div><h3>What do customers complain about most?</h3><p class="sub">% of negative reviews that mention each problem.</p></div>
+          <label><span class="sr-only">App</span><select id="prio-app"></select></label>
+        </div>
+        <div class="legend-inline" style="margin-bottom:4px"><span><i style="background:var(--worse)"></i>Getting worse (up 2+ points since Feb–Apr)</span><span><i style="background:var(--neutral-mark)"></i>Not growing</span></div>
+        <div class="chart tall" id="c-prio" role="img" aria-label="Bar chart of complaint share by problem"></div>
+      </div>
+      <div class="card span-6">
+        <div class="card-head"><div><h3>Do the companies really answer, or copy-paste?</h3><p class="sub">Replies to negative reviews on Google Play.</p></div><button class="tablebtn" data-table="t-reply">Table</button></div>
+        <div class="datatable" id="t-reply"></div>
+        <div class="chart" id="c-reply" role="img" aria-label="Paired bar chart of reply rate and identical reply share"></div>
+        <p class="sub" style="margin-top:6px">Zepto answers almost every bad review within minutes, but 97% of its replies are the same text. It used only 27 different replies for 30,629 reviews.</p>
+      </div>
+      <div class="span-12">
+        <div class="insight">
+          <h3>Recommendations</h3>
+          <ol>
+            <li><b>Customer support:</b> make it easy to reach a real person. It's in 20.3% of negative reviews, and 34.5% for Zepto.</li>
+            <li><b>Refunds:</b> show the refund status and expected date inside the app. Refunds are in 14.0% of negative reviews, and growing.</li>
+            <li><b>Wrong or damaged items:</b> check and seal every bag before it leaves the store. They're in 10.7% of negative reviews.</li>
+            <li><b>Replies to reviews:</b> answer the customer's actual problem. 97% of Zepto's replies are the same text.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card span-12">
+        <div class="card-head">
+          <div><h3>In customers' own words</h3><p class="sub">Most-liked negative reviews for each problem. Click an app above to filter.</p></div>
+          <label><span class="sr-only">Problem</span><select id="rev-theme"></select></label>
+        </div>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METHOD ============ -->
+  <section class="page" id="page-method" role="tabpanel">
+    <div class="page-intro">
+      <h2>How I did it</h2>
+      <p>The process went from scraping the reviews to building the dashboard. The code, SQL and Power BI file are all <a href="https://github.com/mamta-pujari/app-review-analytics" target="_blank" rel="noopener">on GitHub</a>.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 1</div><h4>Collect</h4><p>I scraped 627,885 Google Play reviews from India with Python and stored them in SQLite.</p><div class="stack"><span>Python</span><span>google-play-scraper</span><span>SQLite</span></div></div>
+      <div class="step"><div class="n">STEP 2</div><h4>Clean</h4><p>I removed empty, very short and other-language reviews (English and Hinglish were kept) and fixed common misspellings, which left 284,316 usable reviews.</p><div class="stack"><span>pandas</span></div></div>
+      <div class="step"><div class="n">STEP 3</div><h4>Tag</h4><p>Keyword rules tag each review with one or more of 12 problem themes, and each theme maps to a journey stage.</p><div class="stack"><span>Python</span><span>Keyword list</span></div></div>
+      <div class="step"><div class="n">STEP 4</div><h4>Analyse</h4><p>SQL and Python measure trends, compare the apps, rank problems by severity, and check how the apps reply to reviews.</p><div class="stack"><span>SQL</span><span>Jupyter</span></div></div>
+      <div class="step"><div class="n">STEP 5</div><h4>Present</h4><p>The results are shown in a three-page Power BI dashboard and in this web version.</p><div class="stack"><span>Power BI</span></div></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card span-7">
+        <div class="card-head"><div><h3>Data cleaning: from 628K reviews to 284K</h3><p class="sub">Rows left after each cleaning step.</p></div><button class="tablebtn" data-table="t-clean">Table</button></div>
+        <div class="datatable" id="t-clean"></div>
+        <div class="chart" id="c-clean" role="img" aria-label="Bar chart of rows remaining after each cleaning step"></div>
+      </div>
+      <div class="span-5" style="display:flex">
+        <div class="insight" style="flex:1">
+          <h3>Things to keep in mind</h3>
+          <ul class="caveats">
+            <li>Problems were found with keywords, so the percentages are estimates. Reviews with unusual wording or spelling may be missed.</li>
+            <li>Unhappy customers may be more likely to write reviews than happy ones.</li>
+            <li>These are Google Play reviews only, so iPhone users aren't included.</li>
+            <li>More than 1 in 4 negative reviews didn't match any theme. Percentages are out of all negative reviews.</li>
+            <li>No reviewer names were stored.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Quick Commerce Review Analysis · Mamta Pujari</span>
+    <span>Data: Google Play Store reviews (India), Nov 2025 – Nov 2026</span>
+  </div>
+</footer>
+
+<script>
+const DATA = {"total":[{"app":"Blinkit","reviews":468172,"avg_rating":4.11,"pct_negative":18.0},{"app":"Swiggy Instamart","reviews":78504,"avg_rating":4.1,"pct_negative":18.1},{"app":"Zepto","reviews":81209,"avg_rating":3.36,"pct_negative":39.2}],"monthly":[{"app":"Blinkit","review_month":"2025-11","reviews":15440,"avg_rating":4.15,"pct_negative":17.1},{"app":"Blinkit","review_month":"2025-12","reviews":30793,"avg_rating":4.16,"pct_negative":17.0},{"app":"Blinkit","review_month":"2026-01","reviews":34179,"avg_rating":4.19,"pct_negative":16.1},{"app":"Blinkit","review_month":"2026-02","reviews":34901,"avg_rating":4.14,"pct_negative":17.2},{"app":"Blinkit","review_month":"2026-03","reviews":42019,"avg_rating":4.08,"pct_negative":19.0},{"app":"Blinkit","review_month":"2026-04","reviews":32455,"avg_rating":4.02,"pct_negative":20.5},{"app":"Blinkit","review_month":"2026-05","reviews":45407,"avg_rating":4.05,"pct_negative":19.4},{"app":"Blinkit","review_month":"2026-06","reviews":43358,"avg_rating":4.11,"pct_negative":17.9},{"app":"Blinkit","review_month":"2026-07","reviews":43652,"avg_rating":4.14,"pct_negative":17.4},{"app":"Blinkit","review_month":"2026-08","reviews":43707,"avg_rating":4.09,"pct_negative":18.4},{"app":"Blinkit","review_month":"2026-09","reviews":41274,"avg_rating":4.09,"pct_negative":18.5},{"app":"Blinkit","review_month":"2026-10","reviews":41523,"avg_rating":4.16,"pct_negative":16.6},{"app":"Blinkit","review_month":"2026-11","reviews":19464,"avg_rating":4.13,"pct_negative":17.5},{"app":"Swiggy Instamart","review_month":"2025-11","reviews":3756,"avg_rating":4.2,"pct_negative":15.8},{"app":"Swiggy Instamart","review_month":"2025-12","reviews":6505,"avg_rating":4.22,"pct_negative":15.0},{"app":"Swiggy Instamart","review_month":"2026-01","reviews":7345,"avg_rating":4.27,"pct_negative":13.9},{"app":"Swiggy Instamart","review_month":"2026-02","reviews":6651,"avg_rating":4.13,"pct_negative":17.4},{"app":"Swiggy Instamart","review_month":"2026-03","reviews":6940,"avg_rating":4.09,"pct_negative":18.5},{"app":"Swiggy Instamart","review_month":"2026-04","reviews":5000,"avg_rating":3.89,"pct_negative":23.6},{"app":"Swiggy Instamart","review_month":"2026-05","reviews":5695,"avg_rating":3.93,"pct_negative":22.7},{"app":"Swiggy Instamart","review_month":"2026-06","reviews":6289,"avg_rating":4.07,"pct_negative":18.8},{"app":"Swiggy Instamart","review_month":"2026-07","reviews":7288,"avg_rating":4.13,"pct_negative":17.3},{"app":"Swiggy Instamart","review_month":"2026-08","reviews":7112,"avg_rating":4.06,"pct_negative":19.5},{"app":"Swiggy Instamart","review_month":"2026-09","reviews":6938,"avg_rating":4.09,"pct_negative":18.8},{"app":"Swiggy Instamart","review_month":"2026-10","reviews":6395,"avg_rating":4.14,"pct_negative":17.4},{"app":"Swiggy Instamart","review_month":"2026-11","reviews":2590,"avg_rating":4.09,"pct_negative":18.3},{"app":"Zepto","review_month":"2025-11","reviews":3261,"avg_rating":3.83,"pct_negative":27.1},{"app":"Zepto","review_month":"2025-12","reviews":6619,"avg_rating":3.75,"pct_negative":29.0},{"app":"Zepto","review_month":"2026-01","reviews":6405,"avg_rating":3.56,"pct_negative":33.9},{"app":"Zepto","review_month":"2026-02","reviews":6301,"avg_rating":3.38,"pct_negative":38.5},{"app":"Zepto","review_month":"2026-03","reviews":7438,"avg_rating":3.38,"pct_negative":38.6},{"app":"Zepto","review_month":"2026-04","reviews":6100,"avg_rating":2.83,"pct_negative":53.0},{"app":"Zepto","review_month":"2026-05","reviews":7691,"avg_rating":3.04,"pct_negative":47.5},{"app":"Zepto","review_month":"2026-06","reviews":7738,"avg_rating":3.41,"pct_negative":37.8},{"app":"Zepto","review_month":"2026-07","reviews":7455,"avg_rating":3.35,"pct_negative":39.6},{"app":"Zepto","review_month":"2026-08","reviews":7528,"avg_rating":3.31,"pct_negative":40.5},{"app":"Zepto","review_month":"2026-09","reviews":6357,"avg_rating":3.27,"pct_negative":41.4},{"app":"Zepto","review_month":"2026-10","reviews":5908,"avg_rating":3.44,"pct_negative":37.0},{"app":"Zepto","review_month":"2026-11","reviews":2408,"avg_rating":3.4,"pct_negative":38.0}],"funnel":[{"app":"Blinkit","journey_stage":"1. Onboarding","reviews":861,"negative_reviews":67518,"pct_of_negative":1.3},{"app":"Blinkit","journey_stage":"2. Discovery","reviews":4036,"negative_reviews":67518,"pct_of_negative":6.0},{"app":"Blinkit","journey_stage":"3. Checkout","reviews":11776,"negative_reviews":67518,"pct_of_negative":17.4},{"app":"Blinkit","journey_stage":"4. Payment","reviews":4337,"negative_reviews":67518,"pct_of_negative":6.4},{"app":"Blinkit","journey_stage":"5. Delivery","reviews":22902,"negative_reviews":67518,"pct_of_negative":33.9},{"app":"Blinkit","journey_stage":"6. Post-order","reviews":10456,"negative_reviews":67518,"pct_of_negative":15.5},{"app":"Blinkit","journey_stage":"7. Support","reviews":9667,"negative_reviews":67518,"pct_of_negative":14.3},{"app":"Blinkit","journey_stage":"Throughout","reviews":1121,"negative_reviews":67518,"pct_of_negative":1.7},{"app":"Blinkit","journey_stage":"Unclassified","reviews":20432,"negative_reviews":67518,"pct_of_negative":30.3},{"app":"Swiggy Instamart","journey_stage":"1. Onboarding","reviews":296,"negative_reviews":11584,"pct_of_negative":2.6},{"app":"Swiggy Instamart","journey_stage":"2. Discovery","reviews":884,"negative_reviews":11584,"pct_of_negative":7.6},{"app":"Swiggy Instamart","journey_stage":"3. Checkout","reviews":2265,"negative_reviews":11584,"pct_of_negative":19.6},{"app":"Swiggy Instamart","journey_stage":"4. Payment","reviews":800,"negative_reviews":11584,"pct_of_negative":6.9},{"app":"Swiggy Instamart","journey_stage":"5. Delivery","reviews":3727,"negative_reviews":11584,"pct_of_negative":32.2},{"app":"Swiggy Instamart","journey_stage":"6. Post-order","reviews":2353,"negative_reviews":11584,"pct_of_negative":20.3},{"app":"Swiggy Instamart","journey_stage":"7. Support","reviews":2238,"negative_reviews":11584,"pct_of_negative":19.3},{"app":"Swiggy Instamart","journey_stage":"Throughout","reviews":234,"negative_reviews":11584,"pct_of_negative":2.0},{"app":"Swiggy Instamart","journey_stage":"Unclassified","reviews":3416,"negative_reviews":11584,"pct_of_negative":29.5},{"app":"Zepto","journey_stage":"1. Onboarding","reviews":1136,"negative_reviews":29483,"pct_of_negative":3.9},{"app":"Zepto","journey_stage":"2. Discovery","reviews":1579,"negative_reviews":29483,"pct_of_negative":5.4},{"app":"Zepto","journey_stage":"3. Checkout","reviews":2190,"negative_reviews":29483,"pct_of_negative":7.4},{"app":"Zepto","journey_stage":"4. Payment","reviews":1521,"negative_reviews":29483,"pct_of_negative":5.2},{"app":"Zepto","journey_stage":"5. Delivery","reviews":14293,"negative_reviews":29483,"pct_of_negative":48.5},{"app":"Zepto","journey_stage":"6. Post-order","reviews":7207,"negative_reviews":29483,"pct_of_negative":24.4},{"app":"Zepto","journey_stage":"7. Support","reviews":10159,"negative_reviews":29483,"pct_of_negative":34.5},{"app":"Zepto","journey_stage":"Throughout","reviews":634,"negative_reviews":29483,"pct_of_negative":2.2},{"app":"Zepto","journey_stage":"Unclassified","reviews":6570,"negative_reviews":29483,"pct_of_negative":22.3}],"blocks":[{"app":"Blinkit","theme":"app_performance","feb_apr":1.6,"may_jul":1.7,"aug_oct":1.7,"change_pp":0.1,"rising_steadily":false},{"app":"Blinkit","theme":"availability_search","feb_apr":6.2,"may_jul":6.4,"aug_oct":5.1,"change_pp":-1.1,"rising_steadily":false},{"app":"Blinkit","theme":"customer_support","feb_apr":12.6,"may_jul":14.7,"aug_oct":16.4,"change_pp":3.8,"rising_steadily":true},{"app":"Blinkit","theme":"delivery_partner","feb_apr":9.4,"may_jul":9.3,"aug_oct":9.0,"change_pp":-0.3,"rising_steadily":false},{"app":"Blinkit","theme":"item_quality","feb_apr":7.5,"may_jul":8.8,"aug_oct":8.5,"change_pp":1.0,"rising_steadily":false},{"app":"Blinkit","theme":"late_delivery","feb_apr":13.8,"may_jul":12.5,"aug_oct":11.4,"change_pp":-2.4,"rising_steadily":false},{"app":"Blinkit","theme":"login_otp","feb_apr":1.3,"may_jul":1.2,"aug_oct":1.3,"change_pp":0.0,"rising_steadily":false},{"app":"Blinkit","theme":"order_cancellation","feb_apr":5.0,"may_jul":5.2,"aug_oct":4.8,"change_pp":-0.1,"rising_steadily":false},{"app":"Blinkit","theme":"payment_failure","feb_apr":7.1,"may_jul":6.8,"aug_oct":5.8,"change_pp":-1.3,"rising_steadily":false},{"app":"Blinkit","theme":"pricing_fees","feb_apr":18.6,"may_jul":17.2,"aug_oct":16.5,"change_pp":-2.1,"rising_steadily":false},{"app":"Blinkit","theme":"refund","feb_apr":10.0,"may_jul":11.0,"aug_oct":13.3,"change_pp":3.3,"rising_steadily":true},{"app":"Blinkit","theme":"wrong_damaged_item","feb_apr":7.8,"may_jul":8.8,"aug_oct":9.4,"change_pp":1.6,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"app_performance","feb_apr":2.4,"may_jul":1.9,"aug_oct":2.0,"change_pp":-0.4,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"availability_search","feb_apr":7.3,"may_jul":7.1,"aug_oct":7.4,"change_pp":0.1,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"customer_support","feb_apr":16.7,"may_jul":19.2,"aug_oct":23.5,"change_pp":6.8,"rising_steadily":true},{"app":"Swiggy Instamart","theme":"delivery_partner","feb_apr":8.0,"may_jul":7.0,"aug_oct":7.4,"change_pp":-0.6,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"item_quality","feb_apr":8.2,"may_jul":9.0,"aug_oct":11.5,"change_pp":3.3,"rising_steadily":true},{"app":"Swiggy Instamart","theme":"late_delivery","feb_apr":12.2,"may_jul":10.0,"aug_oct":9.6,"change_pp":-2.6,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"login_otp","feb_apr":2.6,"may_jul":2.2,"aug_oct":2.5,"change_pp":-0.1,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"order_cancellation","feb_apr":8.2,"may_jul":6.7,"aug_oct":8.3,"change_pp":0.1,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"payment_failure","feb_apr":7.0,"may_jul":7.7,"aug_oct":5.9,"change_pp":-1.1,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"pricing_fees","feb_apr":20.2,"may_jul":20.7,"aug_oct":18.9,"change_pp":-1.3,"rising_steadily":false},{"app":"Swiggy Instamart","theme":"refund","feb_apr":13.6,"may_jul":15.4,"aug_oct":16.6,"change_pp":3.0,"rising_steadily":true},{"app":"Swiggy Instamart","theme":"wrong_damaged_item","feb_apr":9.3,"may_jul":11.2,"aug_oct":12.0,"change_pp":2.6,"rising_steadily":true},{"app":"Zepto","theme":"app_performance","feb_apr":2.1,"may_jul":2.5,"aug_oct":1.6,"change_pp":-0.5,"rising_steadily":false},{"app":"Zepto","theme":"availability_search","feb_apr":5.6,"may_jul":5.1,"aug_oct":4.7,"change_pp":-0.9,"rising_steadily":false},{"app":"Zepto","theme":"customer_support","feb_apr":33.1,"may_jul":35.4,"aug_oct":36.9,"change_pp":3.8,"rising_steadily":true},{"app":"Zepto","theme":"delivery_partner","feb_apr":10.5,"may_jul":10.9,"aug_oct":10.3,"change_pp":-0.1,"rising_steadily":false},{"app":"Zepto","theme":"item_quality","feb_apr":13.7,"may_jul":17.5,"aug_oct":17.7,"change_pp":3.9,"rising_steadily":true},{"app":"Zepto","theme":"late_delivery","feb_apr":20.6,"may_jul":18.3,"aug_oct":13.6,"change_pp":-7.0,"rising_steadily":false},{"app":"Zepto","theme":"login_otp","feb_apr":3.6,"may_jul":2.9,"aug_oct":4.2,"change_pp":0.5,"rising_steadily":false},{"app":"Zepto","theme":"order_cancellation","feb_apr":8.0,"may_jul":7.2,"aug_oct":5.8,"change_pp":-2.3,"rising_steadily":false},{"app":"Zepto","theme":"payment_failure","feb_apr":5.4,"may_jul":5.3,"aug_oct":4.4,"change_pp":-1.1,"rising_steadily":false},{"app":"Zepto","theme":"pricing_fees","feb_apr":7.0,"may_jul":6.8,"aug_oct":8.6,"change_pp":1.6,"rising_steadily":false},{"app":"Zepto","theme":"refund","feb_apr":17.7,"may_jul":18.9,"aug_oct":22.0,"change_pp":4.3,"rising_steadily":true},{"app":"Zepto","theme":"wrong_damaged_item","feb_apr":14.6,"may_jul":15.0,"aug_oct":17.7,"change_pp":3.1,"rising_steadily":true}],"severity":[{"app":"All apps","rank":1,"theme":"customer_support","journey_stage":"7. Support","frequency":20.3,"intensity":86.1,"momentum":1.07,"severity":18.79,"negative_reviews":22064,"avg_thumbs_up":null},{"app":"All apps","rank":2,"theme":"refund","journey_stage":"6. Post-order","frequency":14.0,"intensity":87.2,"momentum":1.17,"severity":14.27,"negative_reviews":15242,"avg_thumbs_up":null},{"app":"All apps","rank":3,"theme":"wrong_damaged_item","journey_stage":"5. Delivery","frequency":10.7,"intensity":76.3,"momentum":1.1,"severity":8.97,"negative_reviews":11567,"avg_thumbs_up":null},{"app":"All apps","rank":4,"theme":"pricing_fees","journey_stage":"3. Checkout","frequency":14.9,"intensity":38.7,"momentum":1.01,"severity":5.84,"negative_reviews":16231,"avg_thumbs_up":null},{"app":"All apps","rank":5,"theme":"delivery_partner","journey_stage":"5. Delivery","frequency":9.4,"intensity":61.5,"momentum":0.97,"severity":5.6,"negative_reviews":10210,"avg_thumbs_up":null},{"app":"All apps","rank":6,"theme":"item_quality","journey_stage":"5. Delivery","frequency":10.3,"intensity":53.7,"momentum":1.0,"severity":5.53,"negative_reviews":11166,"avg_thumbs_up":null},{"app":"All apps","rank":7,"theme":"late_delivery","journey_stage":"5. Delivery","frequency":13.6,"intensity":46.0,"momentum":0.84,"severity":5.29,"negative_reviews":14815,"avg_thumbs_up":null},{"app":"All apps","rank":8,"theme":"order_cancellation","journey_stage":"6. Post-order","frequency":5.9,"intensity":86.4,"momentum":0.92,"severity":4.7,"negative_reviews":6430,"avg_thumbs_up":null},{"app":"All apps","rank":9,"theme":"payment_failure","journey_stage":"4. Payment","frequency":6.1,"intensity":63.2,"momentum":0.84,"severity":3.26,"negative_reviews":6658,"avg_thumbs_up":null},{"app":"All apps","rank":10,"theme":"availability_search","journey_stage":"2. Discovery","frequency":6.0,"intensity":60.4,"momentum":0.87,"severity":3.14,"negative_reviews":6499,"avg_thumbs_up":null},{"app":"All apps","rank":11,"theme":"login_otp","journey_stage":"1. Onboarding","frequency":2.1,"intensity":84.2,"momentum":1.23,"severity":2.19,"negative_reviews":2293,"avg_thumbs_up":null},{"app":"All apps","rank":12,"theme":"app_performance","journey_stage":"Throughout","frequency":1.8,"intensity":65.3,"momentum":0.89,"severity":1.06,"negative_reviews":1989,"avg_thumbs_up":null},{"app":"Blinkit","rank":1,"theme":"customer_support","journey_stage":"7. Support","frequency":14.3,"intensity":78.7,"momentum":1.12,"severity":12.66,"negative_reviews":9667,"avg_thumbs_up":2.88},{"app":"Blinkit","rank":2,"theme":"refund","journey_stage":"6. Post-order","frequency":11.5,"intensity":82.6,"momentum":1.21,"severity":11.52,"negative_reviews":7782,"avg_thumbs_up":2.54},{"app":"Blinkit","rank":3,"theme":"pricing_fees","journey_stage":"3. Checkout","frequency":17.4,"intensity":38.5,"momentum":0.96,"severity":6.45,"negative_reviews":11776,"avg_thumbs_up":1.27},{"app":"Blinkit","rank":4,"theme":"wrong_damaged_item","journey_stage":"5. Delivery","frequency":8.6,"intensity":68.0,"momentum":1.08,"severity":6.32,"negative_reviews":5825,"avg_thumbs_up":2.19},{"app":"Blinkit","rank":5,"theme":"delivery_partner","journey_stage":"5. Delivery","frequency":9.3,"intensity":54.6,"momentum":0.97,"severity":4.93,"negative_reviews":6247,"avg_thumbs_up":0.98},{"app":"Blinkit","rank":6,"theme":"late_delivery","journey_stage":"5. Delivery","frequency":12.5,"intensity":35.3,"momentum":0.91,"severity":4.02,"negative_reviews":8428,"avg_thumbs_up":1.87},{"app":"Blinkit","rank":7,"theme":"order_cancellation","journey_stage":"6. Post-order","frequency":5.1,"intensity":81.0,"momentum":0.93,"severity":3.83,"negative_reviews":3445,"avg_thumbs_up":2.05},{"app":"Blinkit","rank":8,"theme":"item_quality","journey_stage":"5. Delivery","frequency":8.1,"intensity":43.9,"momentum":0.97,"severity":3.46,"negative_reviews":5472,"avg_thumbs_up":1.0},{"app":"Blinkit","rank":9,"theme":"payment_failure","journey_stage":"4. Payment","frequency":6.4,"intensity":58.4,"momentum":0.85,"severity":3.18,"negative_reviews":4337,"avg_thumbs_up":2.09},{"app":"Blinkit","rank":10,"theme":"availability_search","journey_stage":"2. Discovery","frequency":6.0,"intensity":54.4,"momentum":0.8,"severity":2.6,"negative_reviews":4036,"avg_thumbs_up":1.57},{"app":"Blinkit","rank":11,"theme":"login_otp","journey_stage":"1. Onboarding","frequency":1.3,"intensity":75.6,"momentum":1.12,"severity":1.08,"negative_reviews":861,"avg_thumbs_up":2.66},{"app":"Blinkit","rank":12,"theme":"app_performance","journey_stage":"Throughout","frequency":1.7,"intensity":59.1,"momentum":0.99,"severity":0.97,"negative_reviews":1121,"avg_thumbs_up":1.82},{"app":"Swiggy Instamart","rank":1,"theme":"customer_support","journey_stage":"7. Support","frequency":19.3,"intensity":89.1,"momentum":1.22,"severity":21.05,"negative_reviews":2238,"avg_thumbs_up":3.55},{"app":"Swiggy Instamart","rank":2,"theme":"refund","journey_stage":"6. Post-order","frequency":15.2,"intensity":91.8,"momentum":1.07,"severity":14.95,"negative_reviews":1763,"avg_thumbs_up":2.87},{"app":"Swiggy Instamart","rank":3,"theme":"wrong_damaged_item","journey_stage":"5. Delivery","frequency":10.4,"intensity":84.7,"momentum":1.08,"severity":9.5,"negative_reviews":1207,"avg_thumbs_up":4.59},{"app":"Swiggy Instamart","rank":4,"theme":"order_cancellation","journey_stage":"6. Post-order","frequency":7.9,"intensity":93.9,"momentum":1.22,"severity":9.0,"negative_reviews":910,"avg_thumbs_up":3.57},{"app":"Swiggy Instamart","rank":5,"theme":"pricing_fees","journey_stage":"3. Checkout","frequency":19.6,"intensity":38.5,"momentum":0.92,"severity":6.9,"negative_reviews":2265,"avg_thumbs_up":1.8},{"app":"Swiggy Instamart","rank":6,"theme":"item_quality","journey_stage":"5. Delivery","frequency":9.3,"intensity":54.8,"momentum":1.27,"severity":6.48,"negative_reviews":1078,"avg_thumbs_up":1.58},{"app":"Swiggy Instamart","rank":7,"theme":"late_delivery","journey_stage":"5. Delivery","frequency":10.9,"intensity":60.2,"momentum":0.96,"severity":6.33,"negative_reviews":1267,"avg_thumbs_up":3.37},{"app":"Swiggy Instamart","rank":8,"theme":"delivery_partner","journey_stage":"5. Delivery","frequency":7.3,"intensity":72.0,"momentum":1.05,"severity":5.5,"negative_reviews":841,"avg_thumbs_up":2.63},{"app":"Swiggy Instamart","rank":9,"theme":"availability_search","journey_stage":"2. Discovery","frequency":7.6,"intensity":65.6,"momentum":1.05,"severity":5.24,"negative_reviews":884,"avg_thumbs_up":2.53},{"app":"Swiggy Instamart","rank":10,"theme":"payment_failure","journey_stage":"4. Payment","frequency":6.9,"intensity":62.5,"momentum":0.77,"severity":3.3,"negative_reviews":800,"avg_thumbs_up":2.84},{"app":"Swiggy Instamart","rank":11,"theme":"login_otp","journey_stage":"1. Onboarding","frequency":2.6,"intensity":82.9,"momentum":1.12,"severity":2.36,"negative_reviews":296,"avg_thumbs_up":2.41},{"app":"Swiggy Instamart","rank":12,"theme":"app_performance","journey_stage":"Throughout","frequency":2.0,"intensity":61.2,"momentum":1.09,"severity":1.34,"negative_reviews":234,"avg_thumbs_up":1.9},{"app":"Zepto","rank":1,"theme":"customer_support","journey_stage":"7. Support","frequency":34.5,"intensity":93.6,"momentum":1.04,"severity":33.67,"negative_reviews":10159,"avg_thumbs_up":1.46},{"app":"Zepto","rank":2,"theme":"refund","journey_stage":"6. Post-order","frequency":19.3,"intensity":92.7,"momentum":1.17,"severity":20.97,"negative_reviews":5697,"avg_thumbs_up":1.28},{"app":"Zepto","rank":3,"theme":"wrong_damaged_item","journey_stage":"5. Delivery","frequency":15.4,"intensity":87.2,"momentum":1.19,"severity":15.91,"negative_reviews":4535,"avg_thumbs_up":1.76},{"app":"Zepto","rank":4,"theme":"item_quality","journey_stage":"5. Delivery","frequency":15.7,"intensity":71.2,"momentum":1.02,"severity":11.41,"negative_reviews":4616,"avg_thumbs_up":1.4},{"app":"Zepto","rank":5,"theme":"late_delivery","journey_stage":"5. Delivery","frequency":17.4,"intensity":77.1,"momentum":0.73,"severity":9.77,"negative_reviews":5120,"avg_thumbs_up":1.33},{"app":"Zepto","rank":6,"theme":"delivery_partner","journey_stage":"5. Delivery","frequency":10.6,"intensity":76.8,"momentum":0.95,"severity":7.74,"negative_reviews":3122,"avg_thumbs_up":1.13},{"app":"Zepto","rank":7,"theme":"order_cancellation","journey_stage":"6. Post-order","frequency":7.0,"intensity":92.8,"momentum":0.8,"severity":5.25,"negative_reviews":2075,"avg_thumbs_up":2.38},{"app":"Zepto","rank":8,"theme":"login_otp","journey_stage":"1. Onboarding","frequency":3.9,"intensity":92.1,"momentum":1.45,"severity":5.13,"negative_reviews":1136,"avg_thumbs_up":1.54},{"app":"Zepto","rank":9,"theme":"availability_search","journey_stage":"2. Discovery","frequency":5.4,"intensity":78.1,"momentum":0.94,"severity":3.95,"negative_reviews":1579,"avg_thumbs_up":1.17},{"app":"Zepto","rank":10,"theme":"pricing_fees","journey_stage":"3. Checkout","frequency":7.4,"intensity":39.8,"momentum":1.26,"severity":3.73,"negative_reviews":2190,"avg_thumbs_up":1.39},{"app":"Zepto","rank":11,"theme":"payment_failure","journey_stage":"4. Payment","frequency":5.2,"intensity":81.1,"momentum":0.84,"severity":3.52,"negative_reviews":1521,"avg_thumbs_up":1.67},{"app":"Zepto","rank":12,"theme":"app_performance","journey_stage":"Throughout","frequency":2.2,"intensity":81.2,"momentum":0.68,"severity":1.19,"negative_reviews":634,"avg_thumbs_up":2.07}],"bench":[{"app":"Blinkit","theme":"app_performance","pct_of_negative":1.7,"three_app_average":2.0,"gap_pp":-0.3,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"app_performance","pct_of_negative":2.0,"three_app_average":2.0,"gap_pp":0.0,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"app_performance","pct_of_negative":2.2,"three_app_average":2.0,"gap_pp":0.2,"verdict":"similar (industry-wide)"},{"app":"Blinkit","theme":"availability_search","pct_of_negative":6.0,"three_app_average":6.3,"gap_pp":-0.3,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"availability_search","pct_of_negative":7.6,"three_app_average":6.3,"gap_pp":1.3,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"availability_search","pct_of_negative":5.4,"three_app_average":6.3,"gap_pp":-0.9,"verdict":"similar (industry-wide)"},{"app":"Blinkit","theme":"customer_support","pct_of_negative":14.3,"three_app_average":22.7,"gap_pp":-8.4,"verdict":"better than others"},{"app":"Swiggy Instamart","theme":"customer_support","pct_of_negative":19.3,"three_app_average":22.7,"gap_pp":-3.4,"verdict":"better than others"},{"app":"Zepto","theme":"customer_support","pct_of_negative":34.5,"three_app_average":22.7,"gap_pp":11.8,"verdict":"worse than others"},{"app":"Blinkit","theme":"delivery_partner","pct_of_negative":9.3,"three_app_average":9.1,"gap_pp":0.2,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"delivery_partner","pct_of_negative":7.3,"three_app_average":9.1,"gap_pp":-1.8,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"delivery_partner","pct_of_negative":10.6,"three_app_average":9.1,"gap_pp":1.5,"verdict":"similar (industry-wide)"},{"app":"Blinkit","theme":"item_quality","pct_of_negative":8.1,"three_app_average":11.0,"gap_pp":-2.9,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"item_quality","pct_of_negative":9.3,"three_app_average":11.0,"gap_pp":-1.7,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"item_quality","pct_of_negative":15.7,"three_app_average":11.0,"gap_pp":4.7,"verdict":"worse than others"},{"app":"Blinkit","theme":"late_delivery","pct_of_negative":12.5,"three_app_average":13.6,"gap_pp":-1.1,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"late_delivery","pct_of_negative":10.9,"three_app_average":13.6,"gap_pp":-2.7,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"late_delivery","pct_of_negative":17.4,"three_app_average":13.6,"gap_pp":3.8,"verdict":"worse than others"},{"app":"Blinkit","theme":"login_otp","pct_of_negative":1.3,"three_app_average":2.6,"gap_pp":-1.3,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"login_otp","pct_of_negative":2.6,"three_app_average":2.6,"gap_pp":0.0,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"login_otp","pct_of_negative":3.9,"three_app_average":2.6,"gap_pp":1.3,"verdict":"similar (industry-wide)"},{"app":"Blinkit","theme":"order_cancellation","pct_of_negative":5.1,"three_app_average":6.7,"gap_pp":-1.6,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"order_cancellation","pct_of_negative":7.9,"three_app_average":6.7,"gap_pp":1.2,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"order_cancellation","pct_of_negative":7.0,"three_app_average":6.7,"gap_pp":0.3,"verdict":"similar (industry-wide)"},{"app":"Blinkit","theme":"payment_failure","pct_of_negative":6.4,"three_app_average":6.2,"gap_pp":0.2,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"payment_failure","pct_of_negative":6.9,"three_app_average":6.2,"gap_pp":0.7,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"payment_failure","pct_of_negative":5.2,"three_app_average":6.2,"gap_pp":-1.0,"verdict":"similar (industry-wide)"},{"app":"Blinkit","theme":"pricing_fees","pct_of_negative":17.4,"three_app_average":14.8,"gap_pp":2.6,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"pricing_fees","pct_of_negative":19.6,"three_app_average":14.8,"gap_pp":4.8,"verdict":"worse than others"},{"app":"Zepto","theme":"pricing_fees","pct_of_negative":7.4,"three_app_average":14.8,"gap_pp":-7.4,"verdict":"better than others"},{"app":"Blinkit","theme":"refund","pct_of_negative":11.5,"three_app_average":15.3,"gap_pp":-3.8,"verdict":"better than others"},{"app":"Swiggy Instamart","theme":"refund","pct_of_negative":15.2,"three_app_average":15.3,"gap_pp":-0.1,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"refund","pct_of_negative":19.3,"three_app_average":15.3,"gap_pp":4.0,"verdict":"worse than others"},{"app":"Blinkit","theme":"wrong_damaged_item","pct_of_negative":8.6,"three_app_average":11.5,"gap_pp":-2.9,"verdict":"similar (industry-wide)"},{"app":"Swiggy Instamart","theme":"wrong_damaged_item","pct_of_negative":10.4,"three_app_average":11.5,"gap_pp":-1.1,"verdict":"similar (industry-wide)"},{"app":"Zepto","theme":"wrong_damaged_item","pct_of_negative":15.4,"three_app_average":11.5,"gap_pp":3.9,"verdict":"worse than others"}],"replies":[{"app":"Blinkit","negative_reviews":84158,"replied":81791,"pct_replied":97.2,"median_hours_to_reply":0.21,"distinct_reply_texts":20773,"pct_most_common_reply":64.4},{"app":"Zepto","negative_reviews":31820,"replied":30629,"pct_replied":96.3,"median_hours_to_reply":0.03,"distinct_reply_texts":27,"pct_most_common_reply":97.3},{"app":"Swiggy Instamart","negative_reviews":14243,"replied":13099,"pct_replied":92.0,"median_hours_to_reply":0.09,"distinct_reply_texts":200,"pct_most_common_reply":10.6}],"themes":[{"theme":"login_otp","theme_name":"Login / OTP","journey_stage":"1. Onboarding","stage_order":1},{"theme":"availability_search","theme_name":"Availability & search","journey_stage":"2. Discovery","stage_order":2},{"theme":"pricing_fees","theme_name":"Pricing & fees","journey_stage":"3. Checkout","stage_order":3},{"theme":"payment_failure","theme_name":"Payment problems","journey_stage":"4. Payment","stage_order":4},{"theme":"delivery_partner","theme_name":"Delivery partner","journey_stage":"5. Delivery","stage_order":5},{"theme":"item_quality","theme_name":"Item quality","journey_stage":"5. Delivery","stage_order":5},{"theme":"late_delivery","theme_name":"Delivery time","journey_stage":"5. Delivery","stage_order":5},{"theme":"wrong_damaged_item","theme_name":"Wrong / missing / damaged item","journey_stage":"5. Delivery","stage_order":5},{"theme":"order_cancellation","theme_name":"Order cancellation","journey_stage":"6. Post-order","stage_order":6},{"theme":"refund","theme_name":"Refunds & returns","journey_stage":"6. Post-order","stage_order":6},{"theme":"customer_support","theme_name":"Customer support","journey_stage":"7. Support","stage_order":7},{"theme":"app_performance","theme_name":"App bugs & speed","journey_stage":"Throughout","stage_order":8},{"theme":"other","theme_name":"Unclassified","journey_stage":"Unclassified","stage_order":9}],"cleaning":[{"step":"1. Remove duplicate review_ids","rows_before":627885,"rows_removed":0,"rows_after":627885},{"step":"2. Remove emoji-only / empty reviews","rows_before":627885,"rows_removed":13253,"rows_after":614632},{"step":"3. Remove reviews with < 3 words","rows_before":614632,"rows_removed":328560,"rows_after":286072},{"step":"4. Remove non-English/Hinglish reviews","rows_before":286072,"rows_removed":1756,"rows_after":284316},{"step":"5. Lowercase + fix misspellings (7596 reviews fixed)","rows_before":284316,"rows_removed":0,"rows_after":284316}],"samples":[{"app":"Blinkit","theme":"app_performance","score":1,"thumbs_up":66,"review_date":"2026-01-04 17:03:53","content":"1-star for poor location performance. The app consistently resets my manually pinned location to an inaccurate GPS spot during checkout. I am forced to walk to the main gate to pick up orders because the driver is sent to the wrong street. What is the point of a delivery app if I have to go outside to get my items? Fix the geofencing and checkout reset bug."},{"app":"Blinkit","theme":"app_performance","score":1,"thumbs_up":56,"review_date":"2025-11-24 18:28:17","content":"not good experience. Gave a coupon on buying to use during next purchase, but it doesn't work and the customer service is clueless. They say it's a technical glitch and doesn't have na update when it will work, very bad experience, other quick delivery apps are far ahead in terms of customer experience"},{"app":"Blinkit","theme":"app_performance","score":1,"thumbs_up":49,"review_date":"2026-01-26 08:21:23","content":"Horrible experience with them, please do jot bunch orders, they will surely missout something and the app will show as DELIVERED! It's quite possible that something goes out of stock, tech glitch, some orders getting left out etc. But the app showing as delivered when NOT delivered is not a glitch. It's called CHEATING! Many times things go un noticed as well."},{"app":"Blinkit","theme":"availability_search","score":1,"thumbs_up":149,"review_date":"2025-12-17 19:12:03","content":"Previously, I ordered groceries from Blinkit. Due to some reason, the delivery person could not reach my location, and the order was automatically cancelled. I did not receive my groceries, and although the app shows that the refund has been processed, I have not actually received it yet. Blinkit should improve its delivery service and refund system."},{"app":"Blinkit","theme":"availability_search","score":1,"thumbs_up":129,"review_date":"2025-12-26 10:32:10","content":"The worst 10 minute delivery app. Shows currently unavailable on any day at any time. Yesterday was christmas, it showed this the whole day. We signed up for secret santa hosted by blinkit, we picked the gift exchange date for today, and now all of a sudden, there is no secret santa option. Highly recommend to go with other apps like Swiggy Instamart or Zepto, e.t.c."},{"app":"Blinkit","theme":"availability_search","score":2,"thumbs_up":101,"review_date":"2025-12-05 21:53:16","content":"they have started using a lot of extra fees in the name of taxes and handling fees and one biggest fault which annoys me is The app always asks about the address every time I open it. I have set my address but it asks to add the address manually or turn on the device location every time I open it. it's really annoying to add the address again and again."},{"app":"Blinkit","theme":"customer_support","score":1,"thumbs_up":518,"review_date":"2026-04-21 13:56:13","content":"The customer PAYS for an item -> Receives an EMPTY box -> The support team says; \"I understand your point of view. If I were in your position, I would feel the same, but trust me, it is not possible from our end to cater to this request, as we have confirmed from the delivery team that all items have been delivered to you.\""},{"app":"Blinkit","theme":"customer_support","score":2,"thumbs_up":413,"review_date":"2025-12-25 20:42:12","content":"I don't have any complaints related to the app performance, it runs quite smooth. I found it absurd that you are ordering items worth more than 1100 rupees and yet you have to pay 12 rupees delivery charge. I didn't noticed it while placing the order, otherwise I would have ordered from Flipkart minutes or swiggy. Atleast they provide free delivery on orders above 99 rupees."},{"app":"Blinkit","theme":"customer_support","score":1,"thumbs_up":265,"review_date":"2026-09-15 18:16:16","content":"Everything was great until i had the worst experience with blinkit. my order failed 4 times yet the amount was debited, out of 4 the refund for two orders was initiated automatically, but the rest two were pending. the failed orders weren't visible in their in-app customer support queries which made it hard to report the issue. Additionally there has been no action from blinkit."},{"app":"Blinkit","theme":"delivery_partner","score":1,"thumbs_up":264,"review_date":"2026-02-12 19:39:26","content":"I faced repeated technical issues. I added two items, but after payment only one item was confirmed. Items get dropped from the cart without warning, forcing multiple orders and extra delivery charges. Address and call features also didn’t work properly. I tried browser and app, same issue. Delivery partner was polite; problem is with the app and support. Needs urgent fix."},{"app":"Blinkit","theme":"delivery_partner","score":2,"thumbs_up":201,"review_date":"2026-08-19 01:28:26","content":"The surge fee is applied way too often. Customer support is basically just an AI bot, and most of the time you end up at a dead end. Night rides are another major issue. The app may show a 7-minute wait time when booking, but even after waiting an hour, a rider still isn’t assigned. And if you try to cancel at that point, you’re asked to pay a cancellation fee."},{"app":"Blinkit","theme":"delivery_partner","score":1,"thumbs_up":149,"review_date":"2025-12-17 19:12:03","content":"Previously, I ordered groceries from Blinkit. Due to some reason, the delivery person could not reach my location, and the order was automatically cancelled. I did not receive my groceries, and although the app shows that the refund has been processed, I have not actually received it yet. Blinkit should improve its delivery service and refund system."},{"app":"Blinkit","theme":"item_quality","score":1,"thumbs_up":131,"review_date":"2026-09-13 01:15:45","content":"Absolutely the worst platform for purchasing electronic items. They repeatedly deliver used, defective, or faulty products and then make the return or replacement process nearly impossible. No quality control is there. Their customer support is completely unhelpful, stubborn, and unwilling to listen to genuine customer concerns. If you value your money and peace of mind, stay away from this app."},{"app":"Blinkit","theme":"item_quality","score":1,"thumbs_up":101,"review_date":"2026-01-01 18:57:30","content":"I am extremely dissatisfied with my recent order. I had clearly ordered 1 kg of potatoes, but instead, I was delivered onions, which is a completely incorrect item. This reflects a serious lapse in order accuracy and quality control. Such mistakes cause inconvenience and waste my time, especially when groceries are ordered for immediate use. I expect this issue to be resolved immediately."},{"app":"Blinkit","theme":"item_quality","score":1,"thumbs_up":98,"review_date":"2025-11-20 11:52:26","content":"I had a really bad experience. I ordered something completely different, but I received items that were smelling and looked expired. I would never recommend Blinkit to anyone. I even attached photos and videos of the product I received, but the Blinkit team keeps saying they are “investigating” and still hasn’t resolved my issue."},{"app":"Blinkit","theme":"late_delivery","score":1,"thumbs_up":485,"review_date":"2026-01-14 12:29:26","content":"Forgot to add something to the order, so wanted to add an item. (after 1 min). i couldnt. okay, I'll make a new order, min order value needs to be 100 ornelse there's a charge. okay, I'll cancel my order, cancellation charges. okay cool. paid the charges. now the refund is only valid upto a month! when money can't be earned by giving value, you loot the customer."},{"app":"Blinkit","theme":"late_delivery","score":2,"thumbs_up":413,"review_date":"2025-12-25 20:42:12","content":"I don't have any complaints related to the app performance, it runs quite smooth. I found it absurd that you are ordering items worth more than 1100 rupees and yet you have to pay 12 rupees delivery charge. I didn't noticed it while placing the order, otherwise I would have ordered from Flipkart minutes or swiggy. Atleast they provide free delivery on orders above 99 rupees."},{"app":"Blinkit","theme":"late_delivery","score":2,"thumbs_up":201,"review_date":"2026-08-19 01:28:26","content":"The surge fee is applied way too often. Customer support is basically just an AI bot, and most of the time you end up at a dead end. Night rides are another major issue. The app may show a 7-minute wait time when booking, but even after waiting an hour, a rider still isn’t assigned. And if you try to cancel at that point, you’re asked to pay a cancellation fee."},{"app":"Blinkit","theme":"login_otp","score":2,"thumbs_up":271,"review_date":"2026-09-16 23:55:00","content":"Dear Team, I have been trying to log in using my mobile number for the past week, but I am not receiving the verification code. An error message appears stating, \"Unable to request verification code.\" This issue has been occurring continuously for the last week. Kindly check and resolve the issue at the earliest. Please check and revert."},{"app":"Blinkit","theme":"login_otp","score":1,"thumbs_up":38,"review_date":"2026-01-28 22:11:15","content":"Wish could give it a negative rating this app doesn't have a proper customer service you can't talk to an agent only to a chat bot that actually can't solve your issue more than 1k got debited from my account but the order didn't got placed and it has been more than 5 days now and still there is no update not refund not even a way to reach them ....this is a total scam."},{"app":"Blinkit","theme":"login_otp","score":1,"thumbs_up":33,"review_date":"2026-09-18 22:50:19","content":"Worst customer experience with Blinkit. My refund amount was issued as a coupon instead of being refunded to my source account. I had already requested a direct refund, but it wasn’t processed. Now they’re saying the coupon expired, so my refund is gone. A refund is not a promotional coupon and should not expire. Extremely disappointing and unfair handling of a customer’s money."},{"app":"Blinkit","theme":"order_cancellation","score":1,"thumbs_up":485,"review_date":"2026-01-14 12:29:26","content":"Forgot to add something to the order, so wanted to add an item. (after 1 min). i couldnt. okay, I'll make a new order, min order value needs to be 100 ornelse there's a charge. okay, I'll cancel my order, cancellation charges. okay cool. paid the charges. now the refund is only valid upto a month! when money can't be earned by giving value, you loot the customer."},{"app":"Blinkit","theme":"order_cancellation","score":2,"thumbs_up":201,"review_date":"2026-08-19 01:28:26","content":"The surge fee is applied way too often. Customer support is basically just an AI bot, and most of the time you end up at a dead end. Night rides are another major issue. The app may show a 7-minute wait time when booking, but even after waiting an hour, a rider still isn’t assigned. And if you try to cancel at that point, you’re asked to pay a cancellation fee."},{"app":"Blinkit","theme":"order_cancellation","score":1,"thumbs_up":149,"review_date":"2025-12-17 19:12:03","content":"Previously, I ordered groceries from Blinkit. Due to some reason, the delivery person could not reach my location, and the order was automatically cancelled. I did not receive my groceries, and although the app shows that the refund has been processed, I have not actually received it yet. Blinkit should improve its delivery service and refund system."},{"app":"Blinkit","theme":"payment_failure","score":1,"thumbs_up":264,"review_date":"2026-02-12 19:39:26","content":"I faced repeated technical issues. I added two items, but after payment only one item was confirmed. Items get dropped from the cart without warning, forcing multiple orders and extra delivery charges. Address and call features also didn’t work properly. I tried browser and app, same issue. Delivery partner was polite; problem is with the app and support. Needs urgent fix."},{"app":"Blinkit","theme":"payment_failure","score":1,"thumbs_up":134,"review_date":"2025-11-18 12:39:16","content":"worst experience. Got a notification of failed payment, so I retried and paid again, but on both occasions money is debited, and now no proper resolution, and same items delivered twice, which is not required. Expecting money refund and items collection, but the help chat, has no customer support contact number."},{"app":"Blinkit","theme":"payment_failure","score":2,"thumbs_up":125,"review_date":"2025-11-18 14:43:47","content":"I’ve been using Blinkit for a long time and it was working fine, and they also had cash on delivery. But now Blinkit has removed the cash-on-delivery option, which is really bad. Please make cash on delivery available again, otherwise there are many other 10-minute apps available on the Play Store."},{"app":"Blinkit","theme":"pricing_fees","score":1,"thumbs_up":485,"review_date":"2026-01-14 12:29:26","content":"Forgot to add something to the order, so wanted to add an item. (after 1 min). i couldnt. okay, I'll make a new order, min order value needs to be 100 ornelse there's a charge. okay, I'll cancel my order, cancellation charges. okay cool. paid the charges. now the refund is only valid upto a month! when money can't be earned by giving value, you loot the customer."},{"app":"Blinkit","theme":"pricing_fees","score":1,"thumbs_up":428,"review_date":"2026-02-09 13:40:28","content":"Very disappointed with changes in delivery policy. When I started using the app, the minimum order for free delivery was ₹100. Now it has been increased to ₹250 even for short distances (500 m), and delivery charges are added. This isn’t fair to customers who used the app regularly. Please improve pricing transparency and customer value.” Promised offers changed without proper notice.”"},{"app":"Blinkit","theme":"pricing_fees","score":2,"thumbs_up":413,"review_date":"2025-12-25 20:42:12","content":"I don't have any complaints related to the app performance, it runs quite smooth. I found it absurd that you are ordering items worth more than 1100 rupees and yet you have to pay 12 rupees delivery charge. I didn't noticed it while placing the order, otherwise I would have ordered from Flipkart minutes or swiggy. Atleast they provide free delivery on orders above 99 rupees."},{"app":"Blinkit","theme":"refund","score":1,"thumbs_up":485,"review_date":"2026-01-14 12:29:26","content":"Forgot to add something to the order, so wanted to add an item. (after 1 min). i couldnt. okay, I'll make a new order, min order value needs to be 100 ornelse there's a charge. okay, I'll cancel my order, cancellation charges. okay cool. paid the charges. now the refund is only valid upto a month! when money can't be earned by giving value, you loot the customer."},{"app":"Blinkit","theme":"refund","score":1,"thumbs_up":411,"review_date":"2026-09-15 06:22:39","content":"There are five phones in my household, and my sisters also use Blinkit on their respective devices; I’m going to have the app deleted from all of them. It takes just three seconds to send money, yet my order hasn't arrived due to issues on the company's end, and on top of that, the refund takes a full five days. I guess this is where our journey ends. Thanks."},{"app":"Blinkit","theme":"refund","score":1,"thumbs_up":265,"review_date":"2026-09-15 18:16:16","content":"Everything was great until i had the worst experience with blinkit. my order failed 4 times yet the amount was debited, out of 4 the refund for two orders was initiated automatically, but the rest two were pending. the failed orders weren't visible in their in-app customer support queries which made it hard to report the issue. Additionally there has been no action from blinkit."},{"app":"Blinkit","theme":"wrong_damaged_item","score":2,"thumbs_up":271,"review_date":"2026-04-19 13:01:47","content":"Blinkit is fast allows us to sit home and order but the food packaging have been dusty and have some stuff on them .Something was even missing from my order recenty."},{"app":"Blinkit","theme":"wrong_damaged_item","score":1,"thumbs_up":190,"review_date":"2026-05-04 21:59:57","content":"My experiences ware disastrous with them. Everything I order, they either deliver damaged items or completely different random stuff. then they refund using promo codes. which means I pay handling and delivery fee again every time. You guys need to fix this issue asap or I'm gonna keep giving bad reviews - verbal and written. I'm tired of talking to your customer care. too antisocial for this bs"},{"app":"Blinkit","theme":"wrong_damaged_item","score":1,"thumbs_up":149,"review_date":"2025-12-17 19:12:03","content":"Previously, I ordered groceries from Blinkit. Due to some reason, the delivery person could not reach my location, and the order was automatically cancelled. I did not receive my groceries, and although the app shows that the refund has been processed, I have not actually received it yet. Blinkit should improve its delivery service and refund system."},{"app":"Swiggy Instamart","theme":"app_performance","score":1,"thumbs_up":27,"review_date":"2026-03-07 03:24:03","content":"Very disappointing experience with Instamart. I placed an order and the payment was successful, but my items were never delivered. There was no proper update or communication from the app. What’s the point of promising fast delivery if the order doesn’t arrive at all? Customer support was also not helpful. Extremely unreliable service."},{"app":"Swiggy Instamart","theme":"app_performance","score":1,"thumbs_up":18,"review_date":"2025-12-31 09:15:24","content":"when I press + to add Milk, Qty goes 1 , then I am about to press + to increase more quantity, app immediately throws another prompt to show more related items, which blocks me to click + icon. This behaviour frustrates me, and this bug is seen in all delivery apps. Testing team does not know about user experience."},{"app":"Swiggy Instamart","theme":"app_performance","score":1,"thumbs_up":14,"review_date":"2026-04-20 15:23:50","content":"Very disappointing experience. Ordered a hairdryer but received the wrong accessory (trimmer clipper instead of concentrator). This is clearly not my mistake, yet after returning the item, I’m being asked to wait 24–48 hours for a refund. Why should customers wait for errors from your side? Poor quality checks and slow resolution. Not reliable."},{"app":"Swiggy Instamart","theme":"availability_search","score":1,"thumbs_up":85,"review_date":"2026-09-14 12:36:05","content":"What kind of service are you providing? It seems like you’re doing customers a favor. The delivery boy cancel order and says I don't come to your location When I try to complain and the chat agent doesn’t even provide a complaint number. Then someone from your team calls, puts the call on hold, and disconnects it after 8 minutes. Really good job!"},{"app":"Swiggy Instamart","theme":"availability_search","score":1,"thumbs_up":34,"review_date":"2025-11-29 16:44:29","content":"they don't send the products which we order, and dont give refund too!!!!! instamart first sent incomplete orders and then when I was asking for refund on customer support. I get an answer that the items are out of stock and that cannot provide a refund, they will try next time to avoid this mistake !!!! what kind of an answer is this?"},{"app":"Swiggy Instamart","theme":"availability_search","score":1,"thumbs_up":33,"review_date":"2026-10-18 14:03:36","content":"They are just scamming people with a ₹1 scheme and freebies. First, they make you order above the desired amount by showing these schemes. Then, when you finally place the order, they say the product is unavailable in the store, and you just get what you ordered, not the scheme items. sorry I'm no longer your target customer🫩."},{"app":"Swiggy Instamart","theme":"customer_support","score":1,"thumbs_up":121,"review_date":"2025-11-29 19:25:18","content":"My first Instamart order was a complete disappointment. The box arrived unsealed and the product was missing. The delivery person even said this happens often. After a full day of emails, I was told no refund or replacement is possible. This is unacceptable. A platform that can’t ensure secure delivery or proper customer support puts customers at risk. Instamart must fix its policies immediately."},{"app":"Swiggy Instamart","theme":"customer_support","score":1,"thumbs_up":85,"review_date":"2026-09-14 12:36:05","content":"What kind of service are you providing? It seems like you’re doing customers a favor. The delivery boy cancel order and says I don't come to your location When I try to complain and the chat agent doesn’t even provide a complaint number. Then someone from your team calls, puts the call on hold, and disconnects it after 8 minutes. Really good job!"},{"app":"Swiggy Instamart","theme":"customer_support","score":1,"thumbs_up":68,"review_date":"2026-02-06 19:26:20","content":"You put up a wrong photo for a product combo and there is no clear description as to items in that combo. I ordered seeing the photo and you gave me the wrong product. When i raised a complaint you just closed it as not verifiable within a second. I have added photos too... How come you replied instantly saying not verifiable?"},{"app":"Swiggy Instamart","theme":"delivery_partner","score":1,"thumbs_up":121,"review_date":"2025-11-29 19:25:18","content":"My first Instamart order was a complete disappointment. The box arrived unsealed and the product was missing. The delivery person even said this happens often. After a full day of emails, I was told no refund or replacement is possible. This is unacceptable. A platform that can’t ensure secure delivery or proper customer support puts customers at risk. Instamart must fix its policies immediately."},{"app":"Swiggy Instamart","theme":"delivery_partner","score":1,"thumbs_up":85,"review_date":"2026-09-14 12:36:05","content":"What kind of service are you providing? It seems like you’re doing customers a favor. The delivery boy cancel order and says I don't come to your location When I try to complain and the chat agent doesn’t even provide a complaint number. Then someone from your team calls, puts the call on hold, and disconnects it after 8 minutes. Really good job!"},{"app":"Swiggy Instamart","theme":"delivery_partner","score":1,"thumbs_up":66,"review_date":"2026-09-12 18:43:36","content":"it was my first experience and it was worst one .. delivery boy was very impatient and rude and was in hurry. pick up point from my home is nearly 3min distance. and about the app they claim that if we order above 99 1rs deal will be unlocked and out of curiosity I ordered and that 1rs deal order was not delivered at all it was missing from the rest items."},{"app":"Swiggy Instamart","theme":"item_quality","score":1,"thumbs_up":92,"review_date":"2026-01-21 13:09:39","content":"with every order almost getting a poor quality product. fedup of instamart. poor delivery time. today order delayed by 50 mins!. QUITING instamart unfortunately"},{"app":"Swiggy Instamart","theme":"item_quality","score":1,"thumbs_up":57,"review_date":"2026-02-13 20:58:51","content":"I received an expired product from Instamart in my first order. After identifying the issue, I immediately raised a complaint through the app. However, I was informed that only the refund amount will be provided no replacement policy. I would like to highlight that the product’s expiry date/validity was not mentioned at the time of purchase, which made it impossible to verify before ordering."},{"app":"Swiggy Instamart","theme":"item_quality","score":1,"thumbs_up":50,"review_date":"2026-08-06 23:02:30","content":"I hate this app. It forces me to open Swiggy every time I order food, and on top of that, the handling charges have suddenly increased. Previously, for every ₹150 item, we could get a single item for ₹1. Now, we can't even get that. Furthermore, the quality of the vegetables is absolutely terrible."},{"app":"Swiggy Instamart","theme":"late_delivery","score":1,"thumbs_up":92,"review_date":"2026-01-21 13:09:39","content":"with every order almost getting a poor quality product. fedup of instamart. poor delivery time. today order delayed by 50 mins!. QUITING instamart unfortunately"},{"app":"Swiggy Instamart","theme":"late_delivery","score":1,"thumbs_up":85,"review_date":"2026-09-14 12:36:05","content":"What kind of service are you providing? It seems like you’re doing customers a favor. The delivery boy cancel order and says I don't come to your location When I try to complain and the chat agent doesn’t even provide a complaint number. Then someone from your team calls, puts the call on hold, and disconnects it after 8 minutes. Really good job!"},{"app":"Swiggy Instamart","theme":"late_delivery","score":1,"thumbs_up":66,"review_date":"2026-09-12 18:43:36","content":"it was my first experience and it was worst one .. delivery boy was very impatient and rude and was in hurry. pick up point from my home is nearly 3min distance. and about the app they claim that if we order above 99 1rs deal will be unlocked and out of curiosity I ordered and that 1rs deal order was not delivered at all it was missing from the rest items."},{"app":"Swiggy Instamart","theme":"login_otp","score":1,"thumbs_up":57,"review_date":"2026-02-13 20:58:51","content":"I received an expired product from Instamart in my first order. After identifying the issue, I immediately raised a complaint through the app. However, I was informed that only the refund amount will be provided no replacement policy. I would like to highlight that the product’s expiry date/validity was not mentioned at the time of purchase, which made it impossible to verify before ordering."},{"app":"Swiggy Instamart","theme":"login_otp","score":1,"thumbs_up":42,"review_date":"2026-01-05 16:06:31","content":"Very disappointing experience with Swiggy Instamart. I ordered an infrared induction cooker, but was about to receive an old, used induction cooker packed in a new cover of the product I ordered. This is misleading. The delivery boy also asked for the OTP before allowing me to check the item, which is unacceptable. Poor quality control and delivery process. Not expected from Instamart."},{"app":"Swiggy Instamart","theme":"login_otp","score":1,"thumbs_up":20,"review_date":"2026-01-20 22:44:48","content":"Of late the store near my house has been putting out messages that it's unserviceable due to high demand. But when I logged in from a different account, surprisingly it was available. I seriously need to bring this to everyone's attention that the manipulation from Swiggy is serious & needs to be addressed. Monopoly needs to stop & competitors need to pitch in for better customer experience."},{"app":"Swiggy Instamart","theme":"order_cancellation","score":1,"thumbs_up":85,"review_date":"2026-09-14 12:36:05","content":"What kind of service are you providing? It seems like you’re doing customers a favor. The delivery boy cancel order and says I don't come to your location When I try to complain and the chat agent doesn’t even provide a complaint number. Then someone from your team calls, puts the call on hold, and disconnects it after 8 minutes. Really good job!"},{"app":"Swiggy Instamart","theme":"order_cancellation","score":1,"thumbs_up":45,"review_date":"2026-02-03 20:38:38","content":"It's totally a fraud Activity, no proper customer support, they are very impatient and we can't cancel the order below 30 mins if we do they will charge or deduct up to Rs50. many damaged and expired items are sold. when it comes to refund it's a total scam. agents close the chats by themselves without the issue being solved."},{"app":"Swiggy Instamart","theme":"order_cancellation","score":1,"thumbs_up":43,"review_date":"2026-02-13 02:21:01","content":"would give a zero if possible, I waited for 2 hours for my order to be delivered and when I cancelled it, it says that the refund will take 5 to 7 days. The delivery guy didn't know the routes and all and was very disrespectful on the call. Said that if you want the order cone to this and this place otherwise I'm going. Worst experience ever."},{"app":"Swiggy Instamart","theme":"payment_failure","score":1,"thumbs_up":187,"review_date":"2026-05-05 10:14:45","content":"Honestly, it's 2026 and still no Cash on Delivery? It’s incredibly frustrating to have a cart ready only to realize I can't pay the way I want. Not everyone wants to rely on digital transactions for every single quick order. Huge letdown for such a major service."},{"app":"Swiggy Instamart","theme":"payment_failure","score":1,"thumbs_up":93,"review_date":"2026-01-24 00:22:37","content":"day by day service is getting worst. I added the product in cart, but due to problem in app, I had to close and open app few times to complete the payment. and after completing the payment I am seeing the same product price paid is more than what was shown. and to resolve the problem they are asking show the proof and all. It's better to different platform for insta delivery of products."},{"app":"Swiggy Instamart","theme":"payment_failure","score":1,"thumbs_up":27,"review_date":"2026-03-07 03:24:03","content":"Very disappointing experience with Instamart. I placed an order and the payment was successful, but my items were never delivered. There was no proper update or communication from the app. What’s the point of promising fast delivery if the order doesn’t arrive at all? Customer support was also not helpful. Extremely unreliable service."},{"app":"Swiggy Instamart","theme":"pricing_fees","score":1,"thumbs_up":93,"review_date":"2026-01-24 00:22:37","content":"day by day service is getting worst. I added the product in cart, but due to problem in app, I had to close and open app few times to complete the payment. and after completing the payment I am seeing the same product price paid is more than what was shown. and to resolve the problem they are asking show the proof and all. It's better to different platform for insta delivery of products."},{"app":"Swiggy Instamart","theme":"pricing_fees","score":1,"thumbs_up":81,"review_date":"2026-07-28 11:03:30","content":"Very disappointing. Instamart keeps adding surge, rain, handling, and platform fees, making even small orders expensive. What's worse, some charges only appear at checkout instead of in the cart, and rain fees are sometimes applied even when it isn't raining. With prices already higher than local stores, these extra charges feel unfair. The pricing needs much more transparency."},{"app":"Swiggy Instamart","theme":"pricing_fees","score":1,"thumbs_up":50,"review_date":"2026-08-06 23:02:30","content":"I hate this app. It forces me to open Swiggy every time I order food, and on top of that, the handling charges have suddenly increased. Previously, for every ₹150 item, we could get a single item for ₹1. Now, we can't even get that. Furthermore, the quality of the vegetables is absolutely terrible."},{"app":"Swiggy Instamart","theme":"refund","score":1,"thumbs_up":121,"review_date":"2025-11-29 19:25:18","content":"My first Instamart order was a complete disappointment. The box arrived unsealed and the product was missing. The delivery person even said this happens often. After a full day of emails, I was told no refund or replacement is possible. This is unacceptable. A platform that can’t ensure secure delivery or proper customer support puts customers at risk. Instamart must fix its policies immediately."},{"app":"Swiggy Instamart","theme":"refund","score":1,"thumbs_up":59,"review_date":"2025-12-05 09:07:30","content":"worst app I have ever seen. in first 2 to 3 orders they give all we want but after that they give damaged items, delay deliveries and when we want to exchange the items or to return them they just denied it and just sent to customer care number in which they tell us to fill a refund form but never give us just sent sorry mail over and over again. never trust any commerce app ever."},{"app":"Swiggy Instamart","theme":"refund","score":1,"thumbs_up":57,"review_date":"2026-02-13 20:58:51","content":"I received an expired product from Instamart in my first order. After identifying the issue, I immediately raised a complaint through the app. However, I was informed that only the refund amount will be provided no replacement policy. I would like to highlight that the product’s expiry date/validity was not mentioned at the time of purchase, which made it impossible to verify before ordering."},{"app":"Swiggy Instamart","theme":"wrong_damaged_item","score":1,"thumbs_up":533,"review_date":"2026-07-25 08:43:01","content":"No accountability. Missing items can't be delivered again apparently and you'll have to manually place another order at your expense. I'd give it a zero. Order from Blinkit instead"},{"app":"Swiggy Instamart","theme":"wrong_damaged_item","score":1,"thumbs_up":121,"review_date":"2025-11-29 19:25:18","content":"My first Instamart order was a complete disappointment. The box arrived unsealed and the product was missing. The delivery person even said this happens often. After a full day of emails, I was told no refund or replacement is possible. This is unacceptable. A platform that can’t ensure secure delivery or proper customer support puts customers at risk. Instamart must fix its policies immediately."},{"app":"Swiggy Instamart","theme":"wrong_damaged_item","score":1,"thumbs_up":68,"review_date":"2026-02-06 19:26:20","content":"You put up a wrong photo for a product combo and there is no clear description as to items in that combo. I ordered seeing the photo and you gave me the wrong product. When i raised a complaint you just closed it as not verifiable within a second. I have added photos too... How come you replied instantly saying not verifiable?"},{"app":"Zepto","theme":"app_performance","score":1,"thumbs_up":353,"review_date":"2026-02-24 21:45:12","content":"Missing items in my recent order (1 carrot and 1 beetroot), yet I was billed for them. What’s worse is the complete lack of live customer support — no chat option, only email. For a brand that promotes speed and convenience, the support system is slow and frustrating. Service quality is clearly declining. Very disappointing experience."},{"app":"Zepto","theme":"app_performance","score":1,"thumbs_up":59,"review_date":"2026-06-09 17:10:16","content":"They show delivery time of 6 minutes and immediately update the time after the order is placed, deceitful practices. Customer support is the worst as they block users with AI agent wall. My supposed 6 minutes delivery time order has not been delivered yet, it's been 40 minutes already."},{"app":"Zepto","theme":"app_performance","score":1,"thumbs_up":23,"review_date":"2026-09-07 00:47:11","content":"The delivery tracking experience needs improvement. Whenever I click on “View Map” to check where my order has reached, the Zepto app crashes. Also, my order has been showing “Arriving in 1 minute” for almost 30 minutes, but it still hasn’t arrived. The live tracking and ETA should be more accurate and reliable."},{"app":"Zepto","theme":"availability_search","score":1,"thumbs_up":79,"review_date":"2026-02-18 23:14:37","content":"If items are unavailable, don’t accept the order and waste the customer’s time. The app showed an expected delivery time of 6 minutes, but even after 45 minutes I had to request cancellation myself. Truly disappointing experience. I’ll be uninstalling the app and leaving a 1-star review in the hope that it pushes the service to improve"},{"app":"Zepto","theme":"availability_search","score":2,"thumbs_up":48,"review_date":"2026-02-09 13:46:24","content":"I applied a brand filter on footwear to look for a specific one. These buggers have an \"ad\" displayed after every filtered item in the table. I mean how nasty do you have to be. Just brought down the entire experience. I am convinced not to buy the item since it's double the effort to search for it now. The filter is basically useless since you see more ads than the products in the list itself."},{"app":"Zepto","theme":"availability_search","score":1,"thumbs_up":47,"review_date":"2026-09-16 17:33:20","content":"I got the wrong product delivered because it was out of stock and customer service wouldn't even check! or arrange a return!! I wish I could add pictures on here. they don't even let you upload screenshots on the chat. I will change my review if one same person contacts me and arranges a return!! how hard could it be to see the difference in two clearly different products. so disappointed"},{"app":"Zepto","theme":"customer_support","score":1,"thumbs_up":1310,"review_date":"2026-09-17 23:45:46","content":"🚨 Alert 🚨 Please do not order from Zepto Wakad. I had ordered a coconut water bottle and they delivered it in warm condition. It was stale. Edit: I wrote to zepto support, you denied for refund. you can pickup the product and conduct a lab test why should customers pay from your mistakes?"},{"app":"Zepto","theme":"customer_support","score":1,"thumbs_up":556,"review_date":"2026-05-25 12:07:48","content":"Delivering stale / rotten items.. and support teams not taking any accountability.... Running scams with overcharging and hidden fees... I placed an order of two items totaling ₹1134/- from the Supersaver section. Typically, no additional charges apply as the minimum order value is ₹999/-. However, in this case, the order was split into two shipments, and I was charged extra for that."},{"app":"Zepto","theme":"customer_support","score":1,"thumbs_up":353,"review_date":"2026-02-24 21:45:12","content":"Missing items in my recent order (1 carrot and 1 beetroot), yet I was billed for them. What’s worse is the complete lack of live customer support — no chat option, only email. For a brand that promotes speed and convenience, the support system is slow and frustrating. Service quality is clearly declining. Very disappointing experience."},{"app":"Zepto","theme":"delivery_partner","score":1,"thumbs_up":138,"review_date":"2026-01-12 20:26:34","content":"The customer service is absolutely pathetic, the quick delivery is fine, but I mistakenly chose the wrong address, and it won't let me change the address, talk to the delivery partner or anything at all, and the customer service is just an LLM blurting out prefed prompts, and the UI is circular from one screen to the other, there's no one at the address, where it's going to, utter waste!"},{"app":"Zepto","theme":"delivery_partner","score":1,"thumbs_up":58,"review_date":"2026-02-15 13:00:52","content":"TERRIBLE. The store is under maintenance, so we couldn't order anything. It's been the same for 2 weeks!! For once we ordered, we didn't receive the parcel. It was pre-paid. Why is it under maintenance for over a week? We contacted the delivery boy , he promised to deliver the order the next day but still we didn't receive it. But in the app it shows its delivered, we couldn't complain also."},{"app":"Zepto","theme":"delivery_partner","score":1,"thumbs_up":22,"review_date":"2026-07-04 23:55:38","content":"delivery partners have no accountability. i placed an order ,waited for 45 mins.,delivery partner called and after knowing the location cancelled the order . it hasn't happened just once but multiple times . sometimes even after placing an order and then cancelling it , I haven't received the refund. there's no customer service. no accountability. one just wanders in . who's to question here ?"},{"app":"Zepto","theme":"item_quality","score":1,"thumbs_up":1310,"review_date":"2026-09-17 23:45:46","content":"🚨 Alert 🚨 Please do not order from Zepto Wakad. I had ordered a coconut water bottle and they delivered it in warm condition. It was stale. Edit: I wrote to zepto support, you denied for refund. you can pickup the product and conduct a lab test why should customers pay from your mistakes?"},{"app":"Zepto","theme":"item_quality","score":1,"thumbs_up":556,"review_date":"2026-05-25 12:07:48","content":"Delivering stale / rotten items.. and support teams not taking any accountability.... Running scams with overcharging and hidden fees... I placed an order of two items totaling ₹1134/- from the Supersaver section. Typically, no additional charges apply as the minimum order value is ₹999/-. However, in this case, the order was split into two shipments, and I was charged extra for that."},{"app":"Zepto","theme":"item_quality","score":1,"thumbs_up":353,"review_date":"2026-02-24 21:45:12","content":"Missing items in my recent order (1 carrot and 1 beetroot), yet I was billed for them. What’s worse is the complete lack of live customer support — no chat option, only email. For a brand that promotes speed and convenience, the support system is slow and frustrating. Service quality is clearly declining. Very disappointing experience."},{"app":"Zepto","theme":"late_delivery","score":1,"thumbs_up":799,"review_date":"2026-06-29 22:44:47","content":"they made me wait 25 mins for an order and then cancelled it. ill obviously be taking this to the consumer forum, but also felt it was necessary to post a review here."},{"app":"Zepto","theme":"late_delivery","score":1,"thumbs_up":338,"review_date":"2026-06-29 08:38:22","content":"Initially, I really liked this app. However with time the quality of service has degraded. While the prices are comparatively low, the quality of the product is low. Further, they are always late. The delivery time shows 5 mins, but it's always 15-20 mins. Also skipping and switching products have become a norm recently."},{"app":"Zepto","theme":"late_delivery","score":1,"thumbs_up":102,"review_date":"2026-01-01 00:32:43","content":"They say they deliver our order quickly but it takes them more than half an hour to deliver a small order. Delivery partners are not assigned quickly. For instance, I ordered a few ice-creams, they arrived an hour later and were all broken and melted. Also, when I ordered chips, I received the smaller packet when I ordered a big one. The delivery partners do not carry change with them."},{"app":"Zepto","theme":"login_otp","score":1,"thumbs_up":238,"review_date":"2026-03-04 23:40:56","content":"First, they gave the wrong item, and when you asked for a replacement, they just said no. And when you tried to solve the problem yourself, they just put your account on hold."},{"app":"Zepto","theme":"login_otp","score":1,"thumbs_up":44,"review_date":"2026-02-26 17:06:16","content":"The App now steals money of customers by not delivering some items from a large order. When issue is raised, they send a bot email saying account activity doesn't align with their policies. There is no way to resolve the issue. A new scam is identified. Ensure to check all items in your order and raise the ticket Immediately for any missing items."},{"app":"Zepto","theme":"login_otp","score":1,"thumbs_up":22,"review_date":"2026-10-01 09:02:50","content":"one of your early and daily customer and rated you 5 star back in 2023. Now I am disgusted with your fraud illegal pay later service. it opened a loan account in my name without any documentation and my permission. its highly inappropriate unethical and I am sure unlawful to open a loan account without documentation."},{"app":"Zepto","theme":"order_cancellation","score":1,"thumbs_up":1146,"review_date":"2026-01-30 08:55:13","content":"Worst delivery app these days. It always shows \"delivery paused\" in your area. I am living in Central Bangalore next to the biggest army quarters, not some village in the outskirts. All other delivery apps are active in my area except this one. Fix before I cancel my membership and move on."},{"app":"Zepto","theme":"order_cancellation","score":1,"thumbs_up":799,"review_date":"2026-06-29 22:44:47","content":"they made me wait 25 mins for an order and then cancelled it. ill obviously be taking this to the consumer forum, but also felt it was necessary to post a review here."},{"app":"Zepto","theme":"order_cancellation","score":1,"thumbs_up":81,"review_date":"2026-02-20 23:02:52","content":"sometimes order gets delayed beyond expectations and you just can't cancel the order. if you are in a hurry, don't pay in advance. and after putting this review you ask me to mail on your support! there is a help option on app and it's ridiculous. it just replies, hold on.. your order is getting packed. and after 1 hours it's only 8 min left to deliver."},{"app":"Zepto","theme":"payment_failure","score":1,"thumbs_up":296,"review_date":"2026-01-15 15:38:06","content":"Very frustrating experience. Whenever I try to place an order using online payment, it immediately shows “refund initiated” and says the amount will be credited back in 2–3 days. I need the order right now, and I only have that limited amount. Because of this issue, I’m unable to place the order at all. This needs to be fixed urgently."},{"app":"Zepto","theme":"payment_failure","score":1,"thumbs_up":48,"review_date":"2026-08-30 02:05:17","content":"after payment, customer cannot contact to customer care people. given all chats to AI bots which don't connect us to agents. never ever gonna buy from here again"},{"app":"Zepto","theme":"payment_failure","score":1,"thumbs_up":45,"review_date":"2026-01-25 00:37:57","content":"placed the order at 12:04 PM, and the delivery time was stuck at 11 minutes until 1:00 PM. It neither went up nor came down. When I spoke to customer care, it still showed 11 minutes till 12:50 PM. After canceling the order, they said the refund would take 5–7 days. Very disappointing experience. If you use this app, prefer cash on delivery instead of online payment."},{"app":"Zepto","theme":"pricing_fees","score":1,"thumbs_up":556,"review_date":"2026-05-25 12:07:48","content":"Delivering stale / rotten items.. and support teams not taking any accountability.... Running scams with overcharging and hidden fees... I placed an order of two items totaling ₹1134/- from the Supersaver section. Typically, no additional charges apply as the minimum order value is ₹999/-. However, in this case, the order was split into two shipments, and I was charged extra for that."},{"app":"Zepto","theme":"pricing_fees","score":1,"thumbs_up":338,"review_date":"2026-06-29 08:38:22","content":"Initially, I really liked this app. However with time the quality of service has degraded. While the prices are comparatively low, the quality of the product is low. Further, they are always late. The delivery time shows 5 mins, but it's always 15-20 mins. Also skipping and switching products have become a norm recently."},{"app":"Zepto","theme":"pricing_fees","score":1,"thumbs_up":53,"review_date":"2026-01-27 18:54:39","content":"For some reason they removed the apply coupon offer option from my id."},{"app":"Zepto","theme":"refund","score":1,"thumbs_up":1310,"review_date":"2026-09-17 23:45:46","content":"🚨 Alert 🚨 Please do not order from Zepto Wakad. I had ordered a coconut water bottle and they delivered it in warm condition. It was stale. Edit: I wrote to zepto support, you denied for refund. you can pickup the product and conduct a lab test why should customers pay from your mistakes?"},{"app":"Zepto","theme":"refund","score":1,"thumbs_up":296,"review_date":"2026-01-15 15:38:06","content":"Very frustrating experience. Whenever I try to place an order using online payment, it immediately shows “refund initiated” and says the amount will be credited back in 2–3 days. I need the order right now, and I only have that limited amount. Because of this issue, I’m unable to place the order at all. This needs to be fixed urgently."},{"app":"Zepto","theme":"refund","score":1,"thumbs_up":72,"review_date":"2026-08-29 17:15:18","content":"They have changed their policies of refund, exchange and return. They don't solve the problem on the app, instead direct you to E-mail and when you email them, they don't solve your problem. Initially, it was good, but, now if you have paid once and you have issues with delivered products, it won't be solved. So, order at your risk."},{"app":"Zepto","theme":"wrong_damaged_item","score":1,"thumbs_up":353,"review_date":"2026-02-24 21:45:12","content":"Missing items in my recent order (1 carrot and 1 beetroot), yet I was billed for them. What’s worse is the complete lack of live customer support — no chat option, only email. For a brand that promotes speed and convenience, the support system is slow and frustrating. Service quality is clearly declining. Very disappointing experience."},{"app":"Zepto","theme":"wrong_damaged_item","score":1,"thumbs_up":343,"review_date":"2026-01-20 20:32:44","content":"): Very poor experience with Zepto. I paid the full amount for my order, but the product was never delivered. The app shows the order status, but I did not receive anything. Customer support was not helpful and the issue is still unresolved. This is extremely disappointing and unprofessional. I would not recommend Zepto due to unreliable delivery and poor customer service."},{"app":"Zepto","theme":"wrong_damaged_item","score":1,"thumbs_up":238,"review_date":"2026-03-04 23:40:56","content":"First, they gave the wrong item, and when you asked for a replacement, they just said no. And when you tried to solve the problem yourself, they just put your account on hold."}]};
+
+const APPS = ["Blinkit", "Swiggy Instamart", "Zepto"];
+const APP_VAR = { "Blinkit": "--blinkit", "Swiggy Instamart": "--instamart", "Zepto": "--zepto" };
+const SHORT = { "Blinkit": "Blinkit", "Swiggy Instamart": "Instamart", "Zepto": "Zepto" };
+const THEME = Object.fromEntries(DATA.themes.map(t => [t.theme, t]));
+const tname = k => (THEME[k] ? THEME[k].theme_name : k);
+const state = { apps: new Set(APPS), page: "overview" };
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col = app => css(APP_VAR[app]);
+const shown = () => APPS.filter(a => state.apps.has(a));
+const fmtK = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
+const fmtN = n => n.toLocaleString("en-US");
+const monthLabel = m => { const [y, mo] = m.split("-"); return new Date(+y, +mo - 1, 1).toLocaleString("en", { month: "short" }) + " " + y.slice(2); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- chart helpers ---------- */
+const charts = {};
+function chart(id) {
+  if (!charts[id]) charts[id] = echarts.init(document.getElementById(id), null, { renderer: "svg" });
+  return charts[id];
+}
+function base() {
+  const t2 = css("--text-2"), grid = css("--grid"), surf = css("--surface"), border = css("--border"), text = css("--text");
+  return {
+    textStyle: { fontFamily: "Inter, system-ui, sans-serif", color: t2 },
+    animationDuration: 500,
+    tooltip: {
+      backgroundColor: surf, borderColor: border, borderWidth: 1, padding: [8, 12],
+      textStyle: { color: text, fontSize: 13 }, extraCssText: "box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:8px;",
+    },
+    _axis: {
+      axisLine: { lineStyle: { color: border } }, axisTick: { show: false },
+      axisLabel: { color: t2, fontSize: 12 }, splitLine: { lineStyle: { color: grid } },
+    },
+  };
+}
+function axis(extra) { const b = base()._axis; return Object.assign({}, b, extra); }
+function dot(c) { return `<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c};margin-right:6px"></span>`; }
+
+function tableHTML(headers, rows, numCols = []) {
+  return `<table><thead><tr>${headers.map((h, i) => `<th class="${numCols.includes(i) ? "num" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${r.map((c, i) => `<td class="${numCols.includes(i) ? "num" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- filter chips ---------- */
+function renderChips() {
+  document.getElementById("chips").innerHTML = APPS.map(a =>
+    `<button class="chip" aria-pressed="${state.apps.has(a)}" data-app="${a}"><span class="sw" style="background:var(${APP_VAR[a]})"></span>${a}</button>`).join(" ");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const a = b.dataset.app;
+    if (state.apps.has(a)) { if (state.apps.size > 1) state.apps.delete(a); }
+    else state.apps.add(a);
+    renderChips(); renderPage();
+  });
+}
+
+/* ---------- KPIs ---------- */
+function kpi(label, val, sub, swatch) {
+  return `<div class="kpi"><div class="k-label">${swatch ? `<span class="sw" style="background:var(${swatch})"></span>` : ""}${label}</div><div class="k-val">${val}</div>${sub ? `<div class="k-sub">${sub}</div>` : ""}</div>`;
+}
+function renderKPIs() {
+  const tot = Object.fromEntries(DATA.total.map(r => [r.app, r]));
+  const all = DATA.total.reduce((s, r) => s + r.reviews, 0);
+  document.getElementById("kpi-overview").innerHTML =
+    kpi("Reviews collected", fmtK(all), `${fmtN(DATA.cleaning.at(-1).rows_after)} left after cleaning`) +
+    APPS.map(a => kpi(`${SHORT[a]} average rating`, tot[a].avg_rating.toFixed(2) + "<small>★</small>", `${tot[a].pct_negative}% of reviews negative`, APP_VAR[a])).join("");
+
+  const neg = {}; DATA.funnel.forEach(r => neg[r.app] = r.negative_reviews);
+  const del = Object.fromEntries(DATA.funnel.filter(r => r.journey_stage === "5. Delivery").map(r => [r.app, r.pct_of_negative]));
+  document.getElementById("kpi-pain").innerHTML =
+    kpi("Negative reviews analysed", fmtK(APPS.reduce((s, a) => s + neg[a], 0)), "1–2 star reviews after cleaning") +
+    APPS.map(a => kpi(`${SHORT[a]}: delivery problems`, del[a].toFixed(1) + "<small>%</small>", "of negative reviews", APP_VAR[a])).join("");
+
+  const sev = Object.fromEntries(DATA.severity.filter(r => r.app === "All apps").map(r => [r.theme, r]));
+  const z = DATA.replies.find(r => r.app === "Zepto");
+  document.getElementById("kpi-priority").innerHTML =
+    kpi("Customer support", sev.customer_support.frequency.toFixed(1) + "<small>%</small>", "of negative reviews · #1 problem") +
+    kpi("Refunds & returns", sev.refund.frequency.toFixed(1) + "<small>%</small>", "of negative reviews · growing") +
+    kpi("Wrong / damaged items", sev.wrong_damaged_item.frequency.toFixed(1) + "<small>%</small>", "of negative reviews · growing") +
+    kpi("Zepto: identical replies", z.pct_most_common_reply.toFixed(1) + "<small>%</small>", "of its replies use the same text", "--zepto");
+}
+
+/* ---------- OVERVIEW ---------- */
+const FULL_MONTHS = m => m >= "2025-12" && m <= "2026-10";
+function lineChart(id, field, yopt, fmt, tableId, tableLabel) {
+  const months = [...new Set(DATA.monthly.map(r => r.review_month))].filter(FULL_MONTHS).sort();
+  const by = {}; DATA.monthly.forEach(r => (by[r.app] ??= {})[r.review_month] = r[field]);
+  const b = base();
+  chart(id).setOption({
+    ...b,
+    grid: { left: 44, right: 92, top: 16, bottom: 28 },
+    tooltip: { ...b.tooltip, trigger: "axis", axisPointer: { type: "line", lineStyle: { color: css("--text-3"), type: "dashed" } },
+      formatter: ps => `<b>${monthLabel(months[ps[0].dataIndex])}</b><br>` + ps.slice().sort((x, y) => y.value - x.value).map(p => `${dot(p.color)}${p.seriesName}: <b>${fmt(p.value)}</b>`).join("<br>") },
+    xAxis: axis({ type: "category", data: months.map(monthLabel), boundaryGap: false, splitLine: { show: false } }),
+    yAxis: axis({ type: "value", ...yopt }),
+    series: shown().map(a => ({
+      name: a, type: "line", smooth: 0.3, data: months.map(m => by[a][m]),
+      lineStyle: { width: 2, color: col(a) }, itemStyle: { color: col(a), borderColor: css("--surface"), borderWidth: 2 },
+      showSymbol: false, symbolSize: 9, emphasis: { focus: "series" },
+      endLabel: { show: true, formatter: SHORT[a], color: css("--text-2"), fontSize: 12, fontWeight: 600 },
+      labelLayout: { moveOverlap: "shiftY" },
+    })),
+  }, true);
+  document.getElementById(tableId).innerHTML = tableHTML(["Month", ...shown()], months.map(m => [monthLabel(m), ...shown().map(a => fmt(by[a][m]))]), shown().map((_, i) => i + 1));
+}
+function renderOverview() {
+  lineChart("c-rating", "avg_rating", { min: 2.5, max: 4.5, interval: 0.5, axisLabel: { formatter: v => v.toFixed(1) } }, v => v.toFixed(2) + " ★", "t-rating");
+  lineChart("c-neg", "pct_negative", { min: 0, max: 60, axisLabel: { formatter: "{value}%" } }, v => v.toFixed(1) + "%", "t-neg");
+
+  const months = [...new Set(DATA.monthly.map(r => r.review_month))].filter(FULL_MONTHS).sort();
+  const by = {}; DATA.monthly.forEach(r => (by[r.app] ??= {})[r.review_month] = r.reviews);
+  const b = base();
+  chart("c-vol").setOption({
+    ...b,
+    grid: { left: 52, right: 16, top: 36, bottom: 28 },
+    legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 10, itemHeight: 10, textStyle: { color: css("--text-2") } },
+    tooltip: { ...b.tooltip, trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: css("--grid"), opacity: .6 } },
+      formatter: ps => `<b>${monthLabel(months[ps[0].dataIndex])}</b><br>` + ps.map(p => `${dot(p.color)}${p.seriesName}: <b>${fmtN(p.value)}</b>`).join("<br>") },
+    xAxis: axis({ type: "category", data: months.map(monthLabel), splitLine: { show: false } }),
+    yAxis: axis({ type: "value", axisLabel: { formatter: v => fmtK(v), color: css("--text-2") } }),
+    series: shown().map(a => ({
+      name: a, type: "bar", data: months.map(m => by[a][m]), barMaxWidth: 16, barGap: "15%",
+      itemStyle: { color: col(a), borderRadius: [4, 4, 0, 0] },
+    })),
+  }, true);
+  document.getElementById("t-vol").innerHTML = tableHTML(["Month", ...shown()], months.map(m => [monthLabel(m), ...shown().map(a => fmtN(by[a][m]))]), shown().map((_, i) => i + 1));
+}
+
+/* ---------- PAIN ---------- */
+function renderPain() {
+  const stages = ["1. Onboarding", "2. Discovery", "3. Checkout", "4. Payment", "5. Delivery", "6. Post-order", "7. Support", "Throughout"];
+  const by = {}; DATA.funnel.forEach(r => (by[r.app] ??= {})[r.journey_stage] = r.pct_of_negative);
+  const stageLbl = s => s.replace(/^\d\. /, "");
+  const b = base();
+  const ord = stages;
+  chart("c-funnel").setOption({
+    ...b,
+    grid: { left: 92, right: 36, top: 32, bottom: 24 },
+    legend: { data: shown(), top: 0, left: 0, icon: "roundRect", itemWidth: 10, itemHeight: 10, textStyle: { color: css("--text-2") } },
+    tooltip: { ...b.tooltip, trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: css("--grid"), opacity: .6 } },
+      formatter: ps => `<b>${stageLbl(ord[ps[0].dataIndex])}</b><br>` + ps.map(p => `${dot(p.color)}${p.seriesName}: <b>${p.value}%</b>`).join("<br>") },
+    yAxis: axis({ type: "category", inverse: true, data: ord.map(stageLbl), splitLine: { show: false } }),
+    xAxis: axis({ type: "value", axisLabel: { formatter: "{value}%", color: css("--text-2") } }),
+    series: shown().map(a => ({
+      name: a, type: "bar", data: ord.map(s => by[a][s]), barMaxWidth: 11, barGap: "20%",
+      itemStyle: { color: col(a), borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: "right", fontSize: 11, color: css("--text-2"), formatter: p => Math.round(p.value) },
+    })),
+  }, true);
+  document.getElementById("t-funnel").innerHTML = tableHTML(["Stage", ...shown()], stages.map(s => [stageLbl(s), ...shown().map(a => by[a][s] + "%")]), shown().map((_, i) => i + 1));
+
+  // bubble: average over shown apps
+  const themes = [...new Set(DATA.blocks.map(r => r.theme))];
+  const sevAll = Object.fromEntries(DATA.severity.filter(r => r.app === "All apps").map(r => [r.theme, r.negative_reviews]));
+  const sevApp = {}; DATA.severity.filter(r => r.app !== "All apps").forEach(r => (sevApp[r.app] ??= {})[r.theme] = r.negative_reviews);
+  const pts = themes.map(t => {
+    const rs = DATA.blocks.filter(r => r.theme === t && state.apps.has(r.app));
+    const avg = f => rs.reduce((s, r) => s + r[f], 0) / rs.length;
+    const n = shown().length === 3 ? sevAll[t] : shown().reduce((s, a) => s + (sevApp[a]?.[t] || 0), 0);
+    return { t, x: +avg("aug_oct").toFixed(1), y: +avg("change_pp").toFixed(1), before: +avg("feb_apr").toFixed(1), n };
+  });
+  const maxN = Math.max(...pts.map(p => p.n));
+  const worse = css("--worse"), neutral = css("--neutral-mark"), surf = css("--surface");
+  chart("c-bubble").setOption({
+    ...b,
+    grid: { left: 56, right: 24, top: 44, bottom: 44 },
+    tooltip: { ...b.tooltip, trigger: "item", formatter: p => { const d = p.data.raw; return `<b>${tname(d.t)}</b><br>Feb–Apr: ${d.before}% → Aug–Oct: <b>${d.x}%</b><br>Change: <b>${d.y > 0 ? "+" : ""}${d.y} points</b><br>${fmtN(d.n)} negative reviews`; } },
+    xAxis: axis({ type: "value", name: "% of negative reviews (Aug–Oct)", nameLocation: "middle", nameGap: 28, nameTextStyle: { color: css("--text-2"), fontSize: 12 }, axisLabel: { formatter: "{value}%", color: css("--text-2") } }),
+    yAxis: axis({ type: "value", name: "Change since Feb–Apr (points)", nameGap: 16, nameTextStyle: { color: css("--text-2"), fontSize: 12, align: "left", padding: [0, 0, 0, -40] }, axisLabel: { formatter: v => (v > 0 ? "+" : "") + v, color: css("--text-2") } }),
+    series: [{
+      type: "scatter",
+      data: pts.map(p => ({ value: [p.x, p.y], raw: p, symbolSize: 10 + 26 * Math.sqrt(p.n / maxN),
+        itemStyle: { color: p.y >= 2 ? worse : neutral, borderColor: surf, borderWidth: 2, opacity: .95 },
+        label: { show: p.y >= 2 || p.x >= 9 || p.y <= -2, formatter: tname(p.t), position: "top", color: css("--text"), fontSize: 11, fontWeight: 600 } })),
+      labelLayout: { hideOverlap: true },
+      emphasis: { scale: 1.15, label: { show: true } },
+      markLine: { silent: true, symbol: "none", data: [{ yAxis: 0 }], lineStyle: { color: css("--text-3"), type: "dashed", width: 1 }, label: { show: false } },
+    }],
+  }, true);
+  document.getElementById("t-bubble").innerHTML = tableHTML(["Problem", "Feb–Apr", "Aug–Oct", "Change"],
+    pts.slice().sort((a, b) => b.y - a.y).map(p => [tname(p.t), p.before + "%", p.x + "%", (p.y > 0 ? "+" : "") + p.y]), [1, 2, 3]);
+
+  // benchmark heat table
+  const bt = {}; DATA.bench.forEach(r => (bt[r.theme] ??= {})[r.app] = r);
+  const order = Object.keys(bt).sort((a, b) => bt[b].Blinkit.three_app_average - bt[a].Blinkit.three_app_average);
+  const cls = v => v.startsWith("worse") ? "w" : v.startsWith("better") ? "b" : "s";
+  document.getElementById("bench").innerHTML = `<thead><tr><th>Problem</th>${shown().map(a => `<th style="text-align:center">${dot(`var(${APP_VAR[a]})`)}${SHORT[a]}</th>`).join("")}<th class="num">3-app avg</th></tr></thead><tbody>${
+    order.map(t => `<tr><td>${esc(tname(t))}</td>${shown().map(a => { const r = bt[t][a]; return `<td class="cell" title="${esc(r.verdict)} (${r.gap_pp > 0 ? "+" : ""}${r.gap_pp} pts)"><div class="${cls(r.verdict)}">${r.pct_of_negative}%</div></td>`; }).join("")}<td class="num">${bt[t].Blinkit.three_app_average}%</td></tr>`).join("")}</tbody>`;
+}
+
+/* ---------- PRIORITY ---------- */
+function renderPriority() {
+  const sel = document.getElementById("prio-app");
+  if (!sel.options.length) {
+    sel.innerHTML = ["All apps", ...APPS].map(a => `<option>${a}</option>`).join("");
+    sel.onchange = renderPriority;
+  }
+  const app = sel.value;
+  const rows = DATA.severity.filter(r => r.app === app).sort((a, b) => a.frequency - b.frequency);
+  const change = t => {
+    const rs = DATA.blocks.filter(r => r.theme === t && (app === "All apps" || r.app === app));
+    return rs.reduce((s, r) => s + r.change_pp, 0) / rs.length;
+  };
+  const worse = css("--worse"), neutral = css("--neutral-mark");
+  const b = base();
+  chart("c-prio").setOption({
+    ...b,
+    grid: { left: 8, right: 44, top: 8, bottom: 24, containLabel: true },
+    tooltip: { ...b.tooltip, trigger: "item", formatter: p => { const r = rows[p.dataIndex]; const c = change(r.theme); return `<b>${tname(r.theme)}</b><br>${r.frequency}% of negative reviews<br>Change since Feb–Apr: <b>${c > 0 ? "+" : ""}${c.toFixed(1)} points</b>`; } },
+    yAxis: axis({ type: "category", data: rows.map(r => tname(r.theme)), splitLine: { show: false }, axisLabel: { color: css("--text"), fontSize: 12 } }),
+    xAxis: axis({ type: "value", axisLabel: { formatter: "{value}%", color: css("--text-2") } }),
+    series: [{
+      type: "bar", barMaxWidth: 16,
+      data: rows.map(r => ({ value: r.frequency, itemStyle: { color: change(r.theme) >= 2 ? worse : neutral, borderRadius: [0, 4, 4, 0] } })),
+      label: { show: true, position: "right", color: css("--text-2"), fontSize: 12, formatter: p => p.value.toFixed(1) },
+    }],
+  }, true);
+
+  const reps = DATA.replies.filter(r => state.apps.has(r.app));
+  const answered = css("--text"), same = css("--worse");
+  chart("c-reply").setOption({
+    ...b,
+    grid: { left: 44, right: 12, top: 36, bottom: 28 },
+    legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 10, itemHeight: 10, textStyle: { color: css("--text-2") } },
+    tooltip: { ...b.tooltip, trigger: "axis", axisPointer: { type: "shadow", shadowStyle: { color: css("--grid"), opacity: .6 } },
+      formatter: ps => { const r = reps[ps[0].dataIndex]; return `<b>${r.app}</b><br>${dot(answered)}Answered: <b>${r.pct_replied}%</b> (${fmtN(r.replied)})<br>${dot(same)}Same text: <b>${r.pct_most_common_reply}%</b><br>Different replies used: ${fmtN(r.distinct_reply_texts)}<br>Median reply time: ${Math.round(r.median_hours_to_reply * 60)} min`; } },
+    xAxis: axis({ type: "category", data: reps.map(r => r.app), splitLine: { show: false }, axisLabel: { color: css("--text"), fontWeight: 600 } }),
+    yAxis: axis({ type: "value", max: 100, axisLabel: { formatter: "{value}%", color: css("--text-2") } }),
+    series: [
+      { name: "% of bad reviews answered", type: "bar", barMaxWidth: 36, data: reps.map(r => r.pct_replied), itemStyle: { color: answered, borderRadius: [4, 4, 0, 0] }, label: { show: true, position: "top", color: css("--text-2"), fontSize: 12, formatter: p => Math.round(p.value) + "%" } },
+      { name: "% of answers with the same text", type: "bar", barMaxWidth: 36, data: reps.map(r => r.pct_most_common_reply), itemStyle: { color: same, borderRadius: [4, 4, 0, 0] }, label: { show: true, position: "top", color: css("--text-2"), fontSize: 12, formatter: p => Math.round(p.value) + "%" } },
+    ],
+  }, true);
+  document.getElementById("t-reply").innerHTML = tableHTML(["App", "Negative reviews", "Answered", "Same text", "Distinct replies"],
+    reps.map(r => [r.app, fmtN(r.negative_reviews), r.pct_replied + "%", r.pct_most_common_reply + "%", fmtN(r.distinct_reply_texts)]), [1, 2, 3, 4]);
+
+  renderReviews();
+}
+function renderReviews() {
+  const sel = document.getElementById("rev-theme");
+  if (!sel.options.length) {
+    const ts = [...new Set(DATA.samples.map(r => r.theme))].sort((a, b) => (THEME[a]?.stage_order ?? 9) - (THEME[b]?.stage_order ?? 9));
+    sel.innerHTML = ts.map(t => `<option value="${t}" ${t === "customer_support" ? "selected" : ""}>${esc(tname(t))}</option>`).join("");
+    sel.onchange = renderReviews;
+  }
+  const rs = DATA.samples.filter(r => r.theme === sel.value && state.apps.has(r.app)).sort((a, b) => b.thumbs_up - a.thumbs_up).slice(0, 6);
+  document.getElementById("reviews").innerHTML = rs.map(r => `<div class="review"><div class="r-top"><span class="r-app"><i style="background:var(${APP_VAR[r.app]})"></i>${r.app}</span><span><span class="stars">${r.score}★</span> · ${fmtN(r.thumbs_up)} found helpful · ${new Date(r.review_date.replace(" ", "T")).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span></div><p>${esc(r.content)}</p></div>`).join("");
+}
+
+/* ---------- METHOD ---------- */
+function renderMethod() {
+  const steps = DATA.cleaning;
+  const labels = ["Raw reviews", "No empty / emoji-only", "At least 3 words", "English / Hinglish (final)"];
+  const vals = [steps[0].rows_before, steps[1].rows_after, steps[2].rows_after, steps[3].rows_after];
+  const b = base();
+  chart("c-clean").setOption({
+    ...b,
+    grid: { left: 8, right: 60, top: 8, bottom: 24, containLabel: true },
+    tooltip: { ...b.tooltip, trigger: "item", formatter: p => `<b>${labels[p.dataIndex]}</b><br>${fmtN(p.value)} reviews` + (p.dataIndex ? `<br>${fmtN(vals[p.dataIndex - 1] - p.value)} removed` : "") },
+    yAxis: axis({ type: "category", inverse: true, data: labels, splitLine: { show: false }, axisLabel: { color: css("--text"), fontSize: 12 } }),
+    xAxis: axis({ type: "value", axisLabel: { formatter: v => fmtK(v), color: css("--text-2") } }),
+    series: [{ type: "bar", barMaxWidth: 20, data: vals, itemStyle: { color: css("--text-2"), borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: "right", color: css("--text-2"), fontSize: 12, formatter: p => fmtK(p.value) } }],
+  }, true);
+  document.getElementById("t-clean").innerHTML = tableHTML(["Step", "Before", "Removed", "After"], steps.map(s => [s.step, fmtN(s.rows_before), fmtN(s.rows_removed), fmtN(s.rows_after)]), [1, 2, 3]);
+}
+
+/* ---------- routing ---------- */
+const RENDER = { overview: renderOverview, pain: renderPain, priority: renderPriority, method: renderMethod };
+function renderPage() {
+  RENDER[state.page]();
+  document.getElementById("filterbar").style.display = state.page === "method" ? "none" : "";
+  requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
+}
+function go(page, push = true) {
+  state.page = page;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.page === page));
+  document.querySelectorAll("section.page").forEach(s => s.classList.toggle("active", s.id === "page-" + page));
+  if (push) history.replaceState(null, "", "#" + page);
+  renderPage();
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => go(b.dataset.page));
+document.querySelectorAll(".tablebtn").forEach(b => b.onclick = () => {
+  const t = document.getElementById(b.dataset.table); t.classList.toggle("show");
+  b.textContent = t.classList.contains("show") ? "Hide table" : "Table";
+});
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (RENDER[h] && h !== state.page) go(h, false); });
+window.addEventListener("resize", () => Object.values(charts).forEach(c => c.resize()));
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => renderPage());
+new MutationObserver(() => renderPage()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+renderChips();
+renderKPIs();
+go(RENDER[location.hash.slice(1)] ? location.hash.slice(1) : "overview", false);
+</script>
+</body>
+</html>
